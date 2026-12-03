@@ -27,7 +27,7 @@ jobs:
           cp -r bundle job/engine
       - name: Render
         id: render
-        run: python3 engine_api/runner.py "$PWD/job" || { cat "$PWD/job/result.json"; exit 1; }
+        run: python3 runner.py "$PWD/job" || { cat "$PWD/job/result.json"; exit 1; }
       - name: Publish outputs to a release
         if: always()
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
