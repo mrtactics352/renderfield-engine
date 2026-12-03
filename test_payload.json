@@ -3,7 +3,8 @@
  "version": "1.0",
  "output": {
   "layouts": [
-   "16x9"
+   "16x9",
+   "9x16"
   ],
   "languages": [
    "en"
