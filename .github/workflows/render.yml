@@ -17,9 +17,10 @@ jobs:
         run: tar xzf engine.tar.gz
       - name: Install deps
         run: |
-          command -v ffmpeg >/dev/null || { sudo timeout 240 apt-get -o Acquire::Retries=3 update && sudo timeout 300 apt-get install -y --no-install-recommends ffmpeg; }
-          pip install pillow numpy scipy
-          sudo mkdir -p /usr/share/fonts/truetype/noto && sudo cp bundle/fonts/*.ttf /usr/share/fonts/truetype/noto/ && sudo fc-cache -f
+          pip install pillow numpy scipy imageio-ffmpeg
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264
+          sudo mkdir -p /usr/share/fonts/truetype/noto && sudo cp bundle/fonts/*.ttf /usr/share/fonts/truetype/noto/
       - name: Fetch payload
         run: |
           mkdir -p job && curl -fsSL "${{ inputs.payload_url }}" -o job/payload.json
