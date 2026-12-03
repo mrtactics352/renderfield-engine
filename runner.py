@@ -18,7 +18,52 @@ with open(os.path.join(JOB, "payload.json")) as f:
     P = json.load(f)
 
 ONLY = os.environ.get("RENDER_LAYOUT_ONLY")
+
+def fetch_cutouts(job, payload):
+    """Download entity cutouts (transparent PNG). Never raises: a missing or bad photo
+    just means the engine keeps its built-in look for that side."""
+    import io, urllib.request
+    from PIL import Image
+    for key, name in (("entity_a", "cutout_a.png"), ("entity_b", "cutout_b.png")):
+        dest = os.path.join(job, name)
+        if os.path.exists(dest):
+            os.remove(dest)
+        url = (payload.get("scene", {}).get(key) or {}).get("cutout_url")
+        if not url:
+            continue
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "renderfield-engine"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                raw = r.read(25 * 1024 * 1024 + 1)
+            if len(raw) > 25 * 1024 * 1024:
+                raise ValueError("file over 25 MB")
+            im = Image.open(io.BytesIO(raw)).convert("RGBA")
+            if im.getchannel("A").getbbox() is None:
+                raise ValueError("image is fully transparent")
+            if max(im.size) > 2000:
+                k = 2000.0 / max(im.size)
+                im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+            try:   # strip background haze: keep the main solid blob, fill holes, soften the edge
+                import numpy as np
+                from scipy import ndimage
+                from PIL import ImageFilter
+                m = np.asarray(im.getchannel("A")) > 128
+                m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=3))
+                lab, n = ndimage.label(m)
+                if n > 1:
+                    sizes = ndimage.sum(m, lab, range(1, n + 1))
+                    m = lab == (1 + int(np.argmax(sizes)))
+                if m.sum() > 0.02 * m.size:
+                    im.putalpha(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.3)))
+            except Exception as e:
+                print("cutout cleanup skipped: %s" % e, flush=True)
+            im.save(dest)
+            print("cutout %s ok %sx%s" % (key, im.width, im.height), flush=True)
+        except Exception as e:
+            print("cutout %s skipped: %s: %s" % (key, type(e).__name__, str(e)[:120]), flush=True)
+
 if ONLY is None:
+    fetch_cutouts(JOB, P)
     # lib.W/H is process-global state (video6p sets the portrait canvas at import),
     # so each layout renders in its own process. Merge the partial results.
     merged = {"outputs": [], "error": None}
@@ -54,14 +99,60 @@ v4src, n = re.subn(r"min\(91,int\(91\*ease", "min(%s,int(%s*ease" % (target, tar
 if n:
     open("video4.py", "w").write(v4src)
 
+import lib
 if ONLY == "9x16":
-    import lib
     lib.W, lib.H = 1080, 1920
 import pages, video4, video6
 if ONLY == "9x16":
     import video6p   # sets the portrait canvas at import: never import it in the 16x9 process
 else:
     video6p = None
+
+# ---- cutouts: swap the built-in character busts for the supplied photos -------
+def _load_cutout(name):
+    from PIL import Image
+    p = os.path.join(JOB, name)
+    try:
+        return Image.open(p).convert("RGBA") if os.path.exists(p) else None
+    except Exception:
+        return None
+CUT = {"pedri": _load_cutout("cutout_a.png"), "bellingham": _load_cutout("cutout_b.png")}
+
+def _install_cutouts():
+    import numpy as np
+    from PIL import Image
+    mods = [x for x in (lib, pages, video4, video6, video6p) if x is not None]
+    orig = lib.bust
+    def bust2(path, crop, height, fadefrac=0.18, poly=None):
+        who = "pedri" if "pedri" in path else ("bellingham" if "bellingham" in path else None)
+        src = CUT.get(who) if who else None
+        if src is None:
+            return orig(path, crop, height, fadefrac=fadefrac, poly=poly)
+        try:
+            im = src.copy()
+            bb = im.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+            if bb:
+                im = im.crop(bb)
+            # head-and-shoulders: keep the top part of tall photos so the face stays big
+            if im.height > im.width * 1.05:
+                im = im.crop((0, 0, im.width, int(im.width * 1.05)))
+            s = height / float(im.height)
+            im = im.resize((max(1, int(im.width * s)), height), Image.LANCZOS)
+            a = np.asarray(im.split()[3]).astype(np.float32)
+            fh = max(2, int(height * max(fadefrac, 0.18)))
+            ramp = np.ones(height, np.float32); ramp[-fh:] = np.linspace(1, 0, fh)
+            sw = max(2, int(im.width * 0.12))   # soften the cut-off sides of tightly cropped photos
+            cx = np.ones(im.width, np.float32); cx[:sw] = np.linspace(0, 1, sw); cx[-sw:] = np.minimum(cx[-sw:], np.linspace(1, 0, sw))
+            im.putalpha(Image.fromarray((a * ramp[:, None] * cx[None, :]).astype(np.uint8)))
+            return im
+        except Exception as e:
+            print("cutout render fallback:", e, flush=True)
+            return orig(path, crop, height, fadefrac=fadefrac, poly=poly)
+    for m in mods:
+        if hasattr(m, "bust"):
+            m.bust = bust2
+if any(v is not None for v in CUT.values()):
+    _install_cutouts()
 
 # ---- apply data overrides ---------------------------------------------------
 scene = P["scene"]
@@ -96,6 +187,14 @@ for m in [x for x in (pages, video4, video6, video6p) if x is not None]:
 if not scene.get("sample_data_label", True):
     pages.T["en"]["sm"] = ""
     pages.T["ar"]["sm"] = ""
+
+if os.environ.get("RENDER_STILLS"):   # test hook: render a few frames and stop
+    S = (video6p.ScenesP if ONLY == "9x16" else video6.Scenes6)(P["output"]["languages"][0])
+    fr_at = video6.frame_at6
+    os.makedirs(os.path.join(JOB, "stills"), exist_ok=True)
+    for f in os.environ["RENDER_STILLS"].split(","):
+        fr_at(S, int(f)).convert("RGB").save(os.path.join(JOB, "stills", "%s_%s.png" % (ONLY, f)))
+    sys.exit(0)
 
 # ---- render + encode ---------------------------------------------------------
 layouts = [ONLY]
