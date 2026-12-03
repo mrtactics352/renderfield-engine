@@ -1,0 +1,46 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:       { description: "Bolt job id", required: true }
+      payload_url:  { description: "Signed URL of the render JSON (contract from master prompt sec 6)", required: true }
+      callback_url: { description: "Bolt edge function URL to POST the result to", required: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack engine
+        run: tar xzf engine.tar.gz
+      - name: Install deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install pillow numpy scipy
+          mkdir -p ~/.fonts && cp bundle/fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - name: Fetch payload
+        run: |
+          mkdir -p job && curl -fsSL "${{ inputs.payload_url }}" -o job/payload.json
+          cp -r bundle job/engine
+      - name: Render
+        id: render
+        run: python3 engine_api/runner.py job
+      - name: Publish outputs to a release
+        if: always()
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          TAG="job-${{ inputs.job_id }}"
+          gh release create "$TAG" job/outputs/*.mp4 --title "$TAG" --notes "render" || true
+          python3 - <<'PY' > job/callback.json
+          import json,os
+          r=json.load(open("job/result.json")) if os.path.exists("job/result.json") else {"outputs":[],"error":"runner produced no result"}
+          repo=os.environ["GITHUB_REPOSITORY"]; tag="job-${{ inputs.job_id }}"
+          for o in r["outputs"]:
+              o["url"]="https://github.com/%s/releases/download/%s/%s"%(repo,tag,o["file"])
+          print(json.dumps({"job_id":"${{ inputs.job_id }}","status":"failed" if r["error"] else "done","outputs":r["outputs"],"error":r["error"]}))
+          PY
+          if [ -n "${{ inputs.callback_url }}" ]; then
+            curl -fsS -X POST -H 'Content-Type: application/json' -d @job/callback.json "${{ inputs.callback_url }}"
+          fi
