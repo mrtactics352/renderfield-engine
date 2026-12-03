@@ -1,0 +1,190 @@
+{
+ "template": "head_to_head",
+ "version": "1.0",
+ "output": {
+  "layouts": [
+   "16x9"
+  ],
+  "languages": [
+   "en"
+  ],
+  "quality": "preview",
+  "voiceover": true
+ },
+ "scene": {
+  "entity_a": {
+   "name": "PEDRI",
+   "color": "#B3432B"
+  },
+  "entity_b": {
+   "name": "BELLINGHAM",
+   "color": "#2B4FB3"
+  },
+  "subtitle": "THE MIDFIELD BATTLE",
+  "sample_data_label": true
+ },
+ "stats_rows": [
+  {
+   "label": "Duel%",
+   "a": 40.7,
+   "b": 81.6,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Poss won",
+   "a": 44.2,
+   "b": 59.6,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Prog carries",
+   "a": 62.4,
+   "b": 96.2,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Fwd passes",
+   "a": 78.0,
+   "b": 73.0,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Fwd pass%",
+   "a": 56.1,
+   "b": 95.2,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Key passes",
+   "a": 76.8,
+   "b": 94.7,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Prog passes",
+   "a": 96.5,
+   "b": 70.7,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Minutes",
+   "a": 315,
+   "b": 359,
+   "higher_wins": true,
+   "counts_in_tally": false
+  }
+ ],
+ "radar": {
+  "axes": [
+   {
+    "label": "Involvement",
+    "a": 91,
+    "b": 49
+   },
+   {
+    "label": "Active Defence",
+    "a": 83,
+    "b": 59
+   },
+   {
+    "label": "Intelligent Defence",
+    "a": 97,
+    "b": 56
+   },
+   {
+    "label": "Progression",
+    "a": 96,
+    "b": 75
+   },
+   {
+    "label": "Passing Quality",
+    "a": 96,
+    "b": 88
+   },
+   {
+    "label": "Effectiveness",
+    "a": 83,
+    "b": 99
+   },
+   {
+    "label": "Providing Teammates",
+    "a": 90,
+    "b": 94
+   },
+   {
+    "label": "Box Threat",
+    "a": 34,
+    "b": 92
+   }
+  ]
+ },
+ "voiceover": {
+  "en": [
+   {
+    "t": 0.3,
+    "text": "Pedri versus Bellingham. Who wins?"
+   },
+   {
+    "t": 3.3,
+    "text": "Pedri. The maestro."
+   },
+   {
+    "t": 5.8,
+    "text": "Bellingham. The engine."
+   },
+   {
+    "t": 8.3,
+    "text": "Duels: Bellingham eighty-one point six. Pedri forty point seven. One-way traffic."
+   },
+   {
+    "t": 14.9,
+    "text": "Pedri hits back: progressive passes, ninety-six point five. Enough?"
+   },
+   {
+    "t": 21.4,
+    "text": "Estimated sample data: Pedri's craft against Bellingham's threat."
+   },
+   {
+    "t": 26.9,
+    "text": "Verdict: Bellingham six, Pedri two."
+   }
+  ],
+  "ar": [
+   {
+    "t": 0.25,
+    "text": "\u0628\u064a\u062f\u0631\u064a \u0636\u062f \u0628\u064a\u0644\u064a\u0646\u063a\u0647\u0627\u0645. \u0645\u064a\u0646 \u064a\u0643\u0633\u0628\u061f"
+   },
+   {
+    "t": 3.3,
+    "text": "\u0628\u064a\u062f\u0631\u064a. \u0627\u0644\u0645\u0627\u064a\u0633\u062a\u0631\u0648."
+   },
+   {
+    "t": 5.75,
+    "text": "\u0628\u064a\u0644\u064a\u0646\u063a\u0647\u0627\u0645. \u0627\u0644\u0645\u062d\u0631\u0651\u0643."
+   },
+   {
+    "t": 8.1,
+    "text": "\u0627\u0644\u0627\u0644\u062a\u062d\u0627\u0645\u0627\u062a: \u0628\u064a\u0644\u064a\u0646\u063a\u0647\u0627\u0645 \u0648\u0627\u062d\u062f \u0648\u062a\u0645\u0627\u0646\u064a\u0646 \u0641\u0627\u0635\u0644\u0629 \u0633\u062a\u0629. \u0628\u064a\u062f\u0631\u064a \u0623\u0631\u0628\u0639\u064a\u0646 \u0641\u0627\u0635\u0644\u0629 \u0633\u0628\u0639\u0629. \u0633\u064a\u0637\u0631\u0629 \u0643\u0627\u0645\u0644\u0629."
+   },
+   {
+    "t": 14.9,
+    "text": "\u0628\u064a\u062f\u0631\u064a \u0628\u064a\u0631\u062f: \u062a\u0645\u0631\u064a\u0631\u0627\u062a \u062a\u0642\u062f\u0645\u064a\u0629 \u0633\u062a\u0629 \u0648\u062a\u0633\u0639\u064a\u0646 \u0641\u0627\u0635\u0644\u0629 \u062e\u0645\u0633\u0629. \u062a\u0643\u0641\u064a\u061f"
+   },
+   {
+    "t": 21.3,
+    "text": "\u0628\u064a\u0627\u0646\u0627\u062a \u062a\u0642\u062f\u064a\u0631\u064a\u0629 \u0644\u0644\u062a\u0648\u0636\u064a\u062d: \u0645\u0647\u0627\u0631\u0629 \u0628\u064a\u062f\u0631\u064a \u0636\u062f \u062a\u0647\u062f\u064a\u062f \u0628\u064a\u0644\u064a\u0646\u063a\u0647\u0627\u0645."
+   },
+   {
+    "t": 26.6,
+    "text": "\u0627\u0644\u062d\u0633\u0645: \u0628\u064a\u0644\u064a\u0646\u063a\u0647\u0627\u0645 \u0633\u062a\u0629\u060c \u0628\u064a\u062f\u0631\u064a \u0627\u062a\u0646\u064a\u0646."
+   }
+  ]
+ }
+}
