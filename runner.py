@@ -57,7 +57,11 @@ if n:
 if ONLY == "9x16":
     import lib
     lib.W, lib.H = 1080, 1920
-import pages, video4, video6, video6p
+import pages, video4, video6
+if ONLY == "9x16":
+    import video6p   # sets the portrait canvas at import: never import it in the 16x9 process
+else:
+    video6p = None
 
 # ---- apply data overrides ---------------------------------------------------
 scene = P["scene"]
@@ -76,7 +80,7 @@ for lang in ("en", "ar"):
 # Assign on every module that holds a binding.
 DATA = [(float(r["b"]), float(r["a"])) for r in rows]   # engine order is (bel, ped)
 RAD = [(int(ax["a"]), int(ax["b"])) for ax in axes]    # engine order is (ped, bel)
-for m in (pages, video4, video6, video6p):
+for m in [x for x in (pages, video4, video6, video6p) if x is not None]:
     if hasattr(m, "DATA"):
         m.DATA = DATA
     if hasattr(m, "RAD"):
