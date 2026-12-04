@@ -1,0 +1,27 @@
+{
+ "template": "head_to_head",
+ "version": "1.0",
+ "output": {
+  "layouts": [
+   "16x9"
+  ],
+  "languages": [
+   "en"
+  ],
+  "quality": "preview",
+  "voiceover": false
+ },
+ "scene": {
+  "entity_a": {
+   "name": "Lamine Yamal",
+   "color": "#B3432B"
+  },
+  "entity_b": {
+   "name": "Pedro Gonzalez Lopez",
+   "color": "#2B4FB3"
+  },
+  "subtitle": "LA LIGA 2024/25",
+  "sample_data_label": false
+ },
+ "voiceover": {}
+}
