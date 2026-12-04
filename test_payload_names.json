@@ -1,0 +1,129 @@
+{
+ "template": "head_to_head",
+ "version": "1.0",
+ "output": {
+  "layouts": [
+   "16x9"
+  ],
+  "languages": [
+   "en"
+  ],
+  "quality": "preview",
+  "voiceover": false
+ },
+ "scene": {
+  "entity_a": {
+   "name": "Jude Bellingham",
+   "color": "#B3432B"
+  },
+  "entity_b": {
+   "name": "Virgil van Dijk",
+   "color": "#2B4FB3"
+  },
+  "subtitle": "SURNAME ONLY - FULL NAME LOOKUP",
+  "sample_data_label": true
+ },
+ "stats_rows": [
+  {
+   "label": "Duel%",
+   "a": 40.7,
+   "b": 81.6,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Poss won",
+   "a": 44.2,
+   "b": 59.6,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Prog carries",
+   "a": 62.4,
+   "b": 96.2,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Fwd passes",
+   "a": 78.0,
+   "b": 73.0,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Fwd pass%",
+   "a": 56.1,
+   "b": 95.2,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Key passes",
+   "a": 76.8,
+   "b": 94.7,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Prog passes",
+   "a": 96.5,
+   "b": 70.7,
+   "higher_wins": true,
+   "counts_in_tally": true
+  },
+  {
+   "label": "Minutes",
+   "a": 315,
+   "b": 359,
+   "higher_wins": true,
+   "counts_in_tally": false
+  }
+ ],
+ "radar": {
+  "axes": [
+   {
+    "label": "Involvement",
+    "a": 91,
+    "b": 49
+   },
+   {
+    "label": "Active Defence",
+    "a": 83,
+    "b": 59
+   },
+   {
+    "label": "Intelligent Defence",
+    "a": 97,
+    "b": 56
+   },
+   {
+    "label": "Progression",
+    "a": 96,
+    "b": 75
+   },
+   {
+    "label": "Passing Quality",
+    "a": 96,
+    "b": 88
+   },
+   {
+    "label": "Effectiveness",
+    "a": 83,
+    "b": 99
+   },
+   {
+    "label": "Providing Teammates",
+    "a": 90,
+    "b": 94
+   },
+   {
+    "label": "Box Threat",
+    "a": 34,
+    "b": 92
+   }
+  ]
+ },
+ "voiceover": {}
+}
