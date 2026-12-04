@@ -18,6 +18,7 @@ jobs:
       - name: Install deps
         run: |
           pip install pillow numpy scipy imageio-ffmpeg
+          pip install "piper-tts==1.9.0" || echo "piper-tts unavailable: English voice will be skipped"
           sudo ln -sf "$(python3 -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
           ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264
           sudo mkdir -p /usr/share/fonts/truetype/noto && sudo cp bundle/fonts/*.ttf /usr/share/fonts/truetype/noto/
@@ -40,7 +41,7 @@ jobs:
           repo=os.environ["GITHUB_REPOSITORY"]; tag="job-${{ inputs.job_id }}"
           for o in r["outputs"]:
               o["url"]="https://github.com/%s/releases/download/%s/%s"%(repo,tag,o["file"])
-          print(json.dumps({"job_id":"${{ inputs.job_id }}","status":"failed" if r["error"] else "done","outputs":r["outputs"],"error":r["error"]}))
+          print(json.dumps({"job_id":"${{ inputs.job_id }}","status":"failed" if r["error"] else "done","outputs":r["outputs"],"error":r["error"],"warnings":r.get("warnings",[])}))
           PY
           if [ -n "${{ inputs.callback_url }}" ]; then
             curl -fsS -X POST -H 'Content-Type: application/json' -d @job/callback.json "${{ inputs.callback_url }}"
