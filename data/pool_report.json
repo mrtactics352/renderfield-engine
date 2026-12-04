@@ -1,0 +1,1153 @@
+{
+ "teams": 20,
+ "players": 580,
+ "requests": 70,
+ "log": [
+  {
+   "path": "/teams",
+   "params": {
+    "league": 140,
+    "season": 2024
+   },
+   "http": 200,
+   "remaining_day": "96",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 529,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "97",
+   "remaining_min": "9",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 529,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "96",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 529,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "95",
+   "remaining_min": "7",
+   "results": 16,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 530,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "94",
+   "remaining_min": "6",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 530,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "93",
+   "remaining_min": "5",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 530,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "92",
+   "remaining_min": "4",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 530,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 531,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "91",
+   "remaining_min": "3",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 531,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "90",
+   "remaining_min": "2",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 531,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "95",
+   "remaining_min": "9",
+   "results": 9,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 532,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "94",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 532,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "93",
+   "remaining_min": "7",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 532,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "92",
+   "remaining_min": "6",
+   "results": 19,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 533,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "91",
+   "remaining_min": "5",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 533,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "90",
+   "remaining_min": "4",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 533,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "89",
+   "remaining_min": "3",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 533,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 534,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "88",
+   "remaining_min": "2",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 534,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "87",
+   "remaining_min": "1",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 534,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "87",
+   "remaining_min": "9",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 534,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 536,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "86",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 536,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "85",
+   "remaining_min": "7",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 536,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "84",
+   "remaining_min": "6",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 536,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 537,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "83",
+   "remaining_min": "5",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 537,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "82",
+   "remaining_min": "4",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 537,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "81",
+   "remaining_min": "3",
+   "results": 19,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 538,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "87",
+   "remaining_min": "9",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 538,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "77",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 538,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "76",
+   "remaining_min": "7",
+   "results": 12,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 540,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "75",
+   "remaining_min": "6",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 540,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "74",
+   "remaining_min": "5",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 540,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "73",
+   "remaining_min": "4",
+   "results": 19,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 541,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "72",
+   "remaining_min": "3",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 541,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "71",
+   "remaining_min": "2",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 541,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "70",
+   "remaining_min": "1",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 541,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 542,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "78",
+   "remaining_min": "9",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 542,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "70",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 542,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "69",
+   "remaining_min": "7",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 542,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 543,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "68",
+   "remaining_min": "6",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 543,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "67",
+   "remaining_min": "5",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 543,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "66",
+   "remaining_min": "4",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 543,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 546,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "71",
+   "remaining_min": "9",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 546,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "70",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 546,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "69",
+   "remaining_min": "7",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 546,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 547,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "59",
+   "remaining_min": "6",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 547,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "58",
+   "remaining_min": "5",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 547,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "57",
+   "remaining_min": "4",
+   "results": 20,
+   "paging": {
+    "current": 3,
+    "total": 4
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 547,
+    "season": 2024,
+    "page": 4
+   },
+   "http": 200,
+   "remaining_day": null,
+   "remaining_min": null,
+   "errors": {
+    "plan": "Free plans are limited to a maximum value of 3 for the Page parameter"
+   },
+   "results": 0,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 548,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "56",
+   "remaining_min": "3",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 548,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "62",
+   "remaining_min": "9",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 548,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "61",
+   "remaining_min": "8",
+   "results": 15,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 720,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "60",
+   "remaining_min": "7",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 720,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "59",
+   "remaining_min": "6",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 720,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "45",
+   "remaining_min": "5",
+   "results": 19,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 727,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "44",
+   "remaining_min": "4",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 727,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "43",
+   "remaining_min": "3",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 727,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "42",
+   "remaining_min": "2",
+   "results": 4,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 728,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "41",
+   "remaining_min": "1",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 728,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "40",
+   "remaining_min": "0",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 728,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "49",
+   "remaining_min": "9",
+   "results": 5,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 798,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "48",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 798,
+    "season": 2024,
+    "page": 2
+   },
+   "http": 200,
+   "remaining_day": "47",
+   "remaining_min": "7",
+   "results": 20,
+   "paging": {
+    "current": 2,
+    "total": 3
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 798,
+    "season": 2024,
+    "page": 3
+   },
+   "http": 200,
+   "remaining_day": "46",
+   "remaining_min": "6",
+   "results": 6,
+   "paging": {
+    "current": 3,
+    "total": 3
+   }
+  }
+ ]
+}

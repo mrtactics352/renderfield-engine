@@ -1,0 +1,581 @@
+id,name,team,pos,minutes,apps,goals,assists,shots,key_passes,dribbles,tackles,interceptions,duels_won,duels_total,passes_total,passes_acc
+182718,Joan García,Barcelona,Goalkeeper,6840,76,0,0,2,0,0,0,0,54,60,2120,0.0
+182219,Álex Baena,Atletico Madrid,Midfielder,5209,64,14,18,98,198,42,56,44,224,518,2086,0.0
+184420,Carlos Romero,Villarreal,Defender,5117,70,4,2,38,60,44,146,54,260,518,1516,0.0
+41976,Y. Neyou,Leganes,Defender,4642,61,2,2,28,26,36,104,52,284,508,2202,0.0
+2449,Y. Herrera,Girona,Midfielder,4531,59,8,6,66,32,38,132,60,404,798,2034,0.0
+18794,Kiko Femenía,Villarreal,Defender,4461,58,0,2,4,32,34,96,82,166,312,2510,2320.0
+133185,J. Cardoso,Atletico Madrid,Midfielder,4288,59,6,2,34,18,52,110,98,272,514,2202,0.0
+343205,Mario Martín,Real Madrid,Midfielder,3512,63,0,2,38,24,38,122,42,310,606,1576,0.0
+47247,David Soria,Getafe,Goalkeeper,3420,38,0,0,0,0,0,4,1,12,13,956,0.0
+18895,F. Lejeune,Rayo Vallecano,Defender,3326,37,2,3,44,15,4,47,41,160,292,2046,1702.0
+333682,Cristhian Mosquera,Valencia,Defender,3320,37,1,0,4,0,4,55,35,124,210,1998,1813.0
+29,J. Oblak,Atletico Madrid,Goalkeeper,3240,36,0,0,0,0,2,0,0,7,7,765,0.0
+47269,Álex Remiro,Real Sociedad,Goalkeeper,3240,38,0,0,0,1,0,1,0,12,13,1177,0.0
+46646,Sergio Herrera,Osasuna,Goalkeeper,3240,36,0,0,0,0,1,2,0,13,18,1064,0.0
+279822,F. Boyomo,Valladolid,Defender,3213,36,2,0,18,8,16,134,84,224,422,2730,0.0
+46733,Raíllo,Mallorca,Defender,3209,36,2,0,28,13,2,29,28,170,315,1766,1548.0
+158,P. Gazzaniga,Girona,Goalkeeper,3196,36,0,0,0,0,4,1,0,9,12,1069,0.0
+286601,O. El Hilali,Espanyol,Defender,3159,36,0,2,1,8,17,110,47,192,317,1224,0.0
+25458,D. Lukebakio,Sevilla,Forward,3098,38,11,2,75,55,82,22,11,177,377,914,0.0
+187214,Carlos Vicente,Alaves,Attacker,3097,38,5,5,29,63,33,47,14,175,420,813,0.0
+182181,Jesús Areso,Osasuna,Defender,3088,36,0,3,6,29,23,54,8,124,250,1018,0.0
+1703,A. Rațiu,Rayo Vallecano,Defender,3067,36,2,3,20,36,77,73,26,191,386,1380,0.0
+18835,Guaita,Celta Vigo,Goalkeeper,3060,34,0,0,0,0,0,0,0,14,15,776,0.0
+756,F. Valverde,Real Madrid,Midfielder,3034,36,6,4,43,39,16,50,55,108,161,2163,1944.0
+333672,César Tárrega,Valencia,Defender,3027,34,2,0,15,3,11,50,22,163,300,1688,1428.0
+47349,Javi Puado,Espanyol,Attacker,2989,35,12,4,59,22,21,22,5,79,207,639,0.0
+47533,Catena,Osasuna,Defender,2986,35,1,3,16,10,8,44,32,131,220,1494,0.0
+6168,O. Alderete,Getafe,Defender,2978,34,1,0,27,11,18,41,38,171,284,1097,0.0
+30924,M. Kumbulla,Espanyol,Defender,2975,35,3,0,11,1,4,50,34,152,254,1395,0.0
+46746,A. Budimir,Osasuna,Attacker,2966,38,21,4,78,16,10,19,1,197,449,409,0.0
+1825,Lucas Torró,Osasuna,Midfielder,2965,35,3,0,22,10,6,77,46,276,470,1352,0.0
+47315,Martín Zubimendi,Real Sociedad,Midfielder,2962,36,2,1,18,19,19,73,44,164,282,1754,1476.0
+123047,Sergio González,Leganes,Defender,2961,36,2,0,10,5,4,40,38,120,222,1510,0.0
+70500,Sergi Cardona,Villarreal,Defender,2955,36,1,7,15,46,10,71,40,149,269,1118,0.0
+195923,José Ángel Carmona,Sevilla,Defender,2954,35,0,0,15,19,18,82,66,176,320,1440,0.0
+6233,N. Tenaglia,Alaves,Defender,2924,34,2,1,23,19,16,96,47,201,352,976,0.0
+67939,Aimar Oroz,Osasuna,Midfielder,2919,36,5,4,30,41,49,34,20,164,334,1071,0.0
+278,Kylian Mbappé,Real Madrid,Attacker,2917,34,31,3,122,52,82,9,1,135,307,1093,0.0
+119742,Juan Iglesias,Getafe,Defender,2890,37,0,1,14,20,13,81,48,170,324,787,0.0
+2813,M. Dmitrović,Leganes,Goalkeeper,2880,38,0,0,0,1,1,1,0,21,23,933,0.0
+11379,A. Batalla,Rayo Vallecano,Goalkeeper,2880,32,0,0,0,1,6,5,0,28,31,1044,0.0
+47085,Luis Milla,Getafe,Midfielder,2878,33,1,4,21,70,20,60,25,159,297,1324,0.0
+47249,L. Cabrera,Espanyol,Defender,2870,33,4,2,13,9,1,39,31,125,202,1401,0.0
+46933,Luis Rioja,Valencia,Attacker,2868,37,5,0,0,2,0,4,0,6,10,8,0.0
+1496,Raphinha,Barcelona,Forward,2844,36,18,9,87,91,55,34,10,136,244,1249,0.0
+18867,Diego Rico,Getafe,Defender,2820,33,0,3,11,36,6,81,33,169,279,1004,0.0
+47353,Sivera,Alaves,Goalkeeper,2812,32,0,0,0,1,0,2,0,13,17,895,0.0
+133609,Pedri,Barcelona,Midfielder,2808,36,4,5,17,67,37,57,26,151,266,2574,2268.0
+169295,K. Hein,Valladolid,Goalkeeper,2790,33,0,0,0,0,0,0,1,9,11,1029,0.0
+61142,D. Greif,Mallorca,Goalkeeper,2790,38,0,0,0,0,2,0,0,12,14,913,0.0
+531,D. Blind,Girona,Defender,2779,35,0,2,6,19,15,49,31,97,179,2437,2240.0
+386828,Lamine Yamal,Barcelona,Attacker,2771,34,9,13,95,60,144,42,16,247,463,1365,0.0
+47336,Darder,Mallorca,Midfielder,2770,38,2,6,27,55,34,40,16,124,244,1116,0.0
+46738,M. Valjent,Mallorca,Defender,2765,31,3,0,9,4,5,30,17,97,166,1328,0.0
+162127,Diego López,Valencia,Attacker,2760,38,8,5,31,38,23,31,14,101,288,838,0.0
+64268,J. Mojica,Mallorca,Defender,2753,37,1,2,12,40,33,37,29,103,233,1183,0.0
+119213,Alfon González,Sevilla,Attacker,2743,61,10,4,62,48,48,16,8,132,304,664,0.0
+23,Sergio Gómez,Real Sociedad,Attacker,2743,38,2,5,14,57,22,74,19,132,247,1153,0.0
+162712,Óscar Mingueza,Celta Vigo,Defender,2741,34,4,6,22,35,27,38,23,106,229,1779,1462.0
+162686,Antonio Blanco,Alaves,Midfielder,2736,35,0,1,16,15,15,65,42,136,316,1234,0.0
+182519,Alberto Moleiro,Las Palmas,Midfielder,2727,36,6,1,47,41,64,27,18,136,344,992,0.0
+1234,A. Král,Espanyol,Midfielder,2710,37,0,1,9,12,29,55,28,144,263,790,0.0
+730,T. Courtois,Real Madrid,Goalkeeper,2700,32,0,0,0,1,0,0,1,10,11,847,0.0
+1271,A. Tchouaméni,Real Madrid,Midfielder,2692,32,0,0,15,5,10,46,47,155,236,2003,1856.0
+174918,L. Badé,Sevilla,Defender,2687,32,1,1,12,4,15,47,28,138,211,1801,1536.0
+19172,Ø. Nyland,Sevilla,Goalkeeper,2674,34,0,0,0,4,0,3,0,12,14,887,0.0
+47258,M. Arambarri,Getafe,Midfielder,2665,35,10,0,42,18,17,48,15,175,343,784,0.0
+521,R. Lewandowski,Barcelona,Attacker,2659,35,26,2,88,18,18,9,3,101,231,500,0.0
+2278,Marcos Alonso,Celta Vigo,Defender,2655,31,3,0,24,21,16,36,34,150,258,2291,2046.0
+190485,Samú Costa,Mallorca,Midfielder,2654,32,0,2,22,15,11,89,32,233,425,1413,0.0
+47294,I. Williams,Athletic Club,Attacker,2653,35,6,8,48,43,31,18,11,117,269,686,0.0
+64309,Manu Sánchez,Alaves,Defender,2646,35,1,0,6,16,7,85,30,121,277,767,0.0
+283668,Arnau Martínez,Girona,Defender,2640,37,2,2,16,19,18,51,31,135,235,1576,1591.0
+396623,Pau Cubarsí Paredes,Barcelona,Defender,2620,37,0,3,6,9,5,33,17,107,190,2594,2553.0
+47278,Dani Vivian,Athletic Club,Defender,2604,32,4,0,16,10,10,40,48,112,200,1739,1504.0
+315699,Javi Guerra,Valencia,Midfielder,2593,37,3,3,27,23,30,49,20,126,301,1255,0.0
+21701,V. Rosier,Leganes,Defender,2592,32,1,2,10,11,22,72,52,138,265,957,0.0
+46860,Javi Muñoz,Las Palmas,Midfielder,2589,36,1,3,20,30,21,43,31,105,221,1071,0.0
+181734,Pep Chavarría,Rayo Vallecano,Defender,2589,36,0,1,8,24,10,48,29,105,204,1214,0.0
+21997,Logan Costa,Villarreal,Defender,2585,35,2,1,12,4,0,38,21,87,150,1532,1470.0
+47541,Santi Comesaña,Villarreal,Midfielder,2582,37,4,2,30,28,18,84,20,161,337,1346,0.0
+84086,Robert Navarro,Athletic Club,Midfielder,2571,48,2,0,28,26,70,60,40,182,358,866,0.0
+47543,Álvaro García,Rayo Vallecano,Midfielder,2565,36,4,5,55,49,10,34,33,73,158,721,0.0
+47396,Kike García,Alaves,Attacker,2561,37,13,0,53,13,13,19,1,199,406,569,0.0
+47078,Luis Pérez,Valladolid,Defender,2558,30,0,0,5,27,12,41,28,93,165,881,0.0
+47250,D. Dakonam,Getafe,Defender,2553,32,0,0,6,9,6,25,21,100,210,797,0.0
+47302,Diego Llorente,Real Betis,Defender,2521,31,2,0,7,6,5,36,43,139,221,1586,1395.0
+6009,J. Álvarez,Atletico Madrid,Attacker,2518,37,17,4,61,42,33,25,2,80,227,890,0.0
+1257,J. Koundé,Barcelona,Defender,2516,32,2,3,14,31,20,61,19,127,233,1732,1568.0
+753,Marcos Llorente,Atletico Madrid,Midfielder,2513,33,2,4,10,28,14,69,27,123,201,1322,0.0
+384135,Javi Rodríguez,Celta Vigo,Defender,2513,37,3,2,11,13,10,54,31,125,223,1637,0.0
+128582,Jorge de Frutos,Rayo Vallecano,Attacker,2512,36,6,3,41,32,31,38,18,117,314,579,0.0
+139001,Pablo Ibáñez,Alaves,Midfielder,2506,65,2,2,32,12,26,36,36,148,328,930,0.0
+403554,Christantus Uche,Getafe,Midfielder,2501,33,4,6,35,29,30,35,10,224,524,566,0.0
+1489,N. Gudelj,Sevilla,Midfielder,2495,31,1,1,18,14,6,42,28,108,177,1333,0.0
+2670,Íñigo Martínez,Barcelona,Defender,2493,28,0,4,7,16,3,25,20,108,162,2323,2184.0
+129718,J. Bellingham,Real Madrid,Midfielder,2493,31,9,8,46,42,40,62,28,196,344,1510,1302.0
+56,A. Griezmann,Atletico Madrid,Attacker,2478,38,8,7,36,50,15,30,6,91,185,1306,0.0
+199044,J. Aramburu,Real Sociedad,Defender,2471,37,1,1,8,15,8,100,29,190,344,1199,0.0
+131535,Álex Suárez,Las Palmas,Defender,2469,30,0,0,4,3,0,40,13,86,168,1322,0.0
+44811,S. McKenna,Las Palmas,Defender,2467,30,0,0,5,4,3,21,9,117,181,1461,1290.0
+46813,A. Abqar,Alaves,Defender,2467,29,0,1,10,8,3,36,39,111,208,924,0.0
+162032,Miguel Gutiérrez,Girona,Defender,2464,30,1,5,21,41,30,37,17,105,218,1145,0.0
+302051,S. Cissé,Leganes,Midfielder,2451,36,3,1,17,17,30,59,13,139,283,1127,0.0
+66407,L. Krejčí,Girona,Defender,2439,34,2,0,14,9,7,23,34,102,172,2109,2312.0
+46658,Rubén García,Osasuna,Midfielder,2435,36,5,5,16,48,12,51,15,118,259,1040,0.0
+2433,R. Tapia,Leganes,Midfielder,2433,34,1,0,13,8,20,61,29,147,261,1037,0.0
+47334,David López,Girona,Defender,2429,38,1,1,8,4,6,33,15,83,145,2025,2432.0
+47435,Fran Beltrán,Celta Vigo,Midfielder,2427,38,2,1,16,17,10,51,25,92,213,1473,0.0
+162475,Mika Màrmol,Las Palmas,Defender,2399,30,0,1,5,16,7,61,37,105,189,1241,0.0
+46849,Javi Hernández,Leganes,Defender,2391,31,2,1,15,17,16,27,23,79,214,822,0.0
+32862,T. Kubo,Real Sociedad,Attacker,2381,37,5,0,27,45,73,29,17,186,363,862,0.0
+26302,Pablo Maffeo,Mallorca,Defender,2376,30,0,2,5,29,41,60,25,159,278,718,0.0
+30510,Álex Berenguer,Athletic Club,Attacker,2351,37,6,7,39,47,32,30,10,119,306,754,0.0
+264470,Raul Moro,Valladolid,Attacker,2345,33,4,5,30,44,56,22,10,101,218,610,0.0
+124,J. Cillessen,Las Palmas,Goalkeeper,2337,27,0,0,0,0,0,1,0,8,13,857,0.0
+336594,Pablo Barrios,Atletico Madrid,Midfielder,2336,31,1,4,26,27,25,46,34,133,240,1478,1271.0
+343684,T. Barry,Villarreal,Attacker,2322,35,11,4,64,24,18,12,0,179,326,328,0.0
+47329,Adrià Pedrosa,Sevilla,Defender,2303,34,1,1,19,20,16,56,24,102,223,893,0.0
+2285,A. Rüdiger,Real Madrid,Defender,2298,30,0,0,18,6,3,20,9,72,119,1839,1740.0
+47251,D. Foulquier,Valencia,Defender,2297,33,0,1,9,10,8,48,16,100,187,989,0.0
+928,Dani Parejo,Villarreal,Midfielder,2277,36,3,3,11,23,8,52,25,121,190,1503,0.0
+47314,Zubeldia,Real Sociedad,Defender,2273,29,0,0,10,4,6,34,31,117,246,1474,1305.0
+47988,C. Starfelt,Celta Vigo,Defender,2271,30,1,0,3,6,1,40,29,113,194,1641,1620.0
+185202,Juan Cruz,Leganes,Midfielder,2265,34,5,4,25,25,40,31,14,109,216,557,0.0
+47323,Mikel Oyarzabal,Real Sociedad,Attacker,2262,37,9,3,35,15,9,25,4,89,228,492,0.0
+762,Vinícius Júnior,Real Madrid,Attacker,2257,30,11,8,60,59,80,21,3,172,365,824,0.0
+383780,Mikel Jauregizar,Athletic Club,Midfielder,2243,36,2,1,16,23,20,85,29,180,341,1090,0.0
+297311,Kike Salas,Sevilla,Defender,2236,31,3,2,18,6,3,47,32,142,219,1332,0.0
+20696,P. Gueye,Villarreal,Midfielder,2231,34,4,0,41,17,11,54,27,157,255,1110,0.0
+161928,Alejandro Balde,Barcelona,Defender,2209,34,0,3,9,24,48,19,6,118,216,1206,0.0
+158378,E. Barrenechea,Valencia,Midfielder,2203,30,1,2,14,15,11,57,28,150,247,1341,0.0
+757,Lucas Vázquez,Real Madrid,Defender,2192,32,1,5,8,33,19,59,15,116,205,1404,1280.0
+131546,Isi Palazón,Rayo Vallecano,Midfielder,2189,35,4,4,40,48,23,22,8,117,297,889,0.0
+182674,Jofre Carreras,Espanyol,Attacker,2175,37,3,3,23,24,36,22,15,122,270,456,0.0
+46742,Dani Rodríguez,Mallorca,Midfielder,2175,37,4,7,22,33,16,49,12,133,286,593,0.0
+47264,Hugo Duro,Valencia,Attacker,2171,31,11,2,38,13,7,13,9,129,319,420,0.0
+736,Fran García,Real Madrid,Defender,2171,31,0,2,9,24,8,51,29,98,180,1312,0.0
+195100,Natan,Real Betis,Defender,2168,31,1,1,5,5,2,35,27,115,175,1249,0.0
+185398,Isaac,Sevilla,Attacker,2167,32,4,2,42,20,20,13,7,99,297,414,0.0
+41552,P. Ciss,Rayo Vallecano,Midfielder,2159,36,4,1,16,16,14,47,37,134,255,1163,0.0
+47301,Robin Le Normand,Atletico Madrid,Defender,2153,30,1,0,8,4,2,27,10,106,195,1292,1380.0
+162123,I. Moriba,Celta Vigo,Midfielder,2129,33,1,1,26,21,15,67,13,164,290,967,0.0
+21004,L. Agoumé,Sevilla,Midfielder,2114,35,1,3,7,27,22,70,40,140,260,1204,0.0
+403,M. Nastasić,Leganes,Defender,2112,26,1,0,2,2,1,25,21,73,113,847,0.0
+2472,R. De Paul,Atletico Madrid,Midfielder,2111,34,3,5,12,42,14,33,6,100,183,1684,1394.0
+1561,Marc Bartra,Real Betis,Defender,2101,25,2,1,14,4,7,35,33,106,183,1150,0.0
+104821,Jon Guridi,Alaves,Midfielder,2097,36,3,1,21,17,9,39,14,109,267,710,0.0
+181259,Abel Bretones,Osasuna,Defender,2075,37,2,0,10,16,18,60,19,130,228,775,0.0
+957,D. Sow,Sevilla,Midfielder,2068,31,2,1,14,21,10,25,28,100,175,983,0.0
+50048,V. Muriqi,Mallorca,Forward,2066,29,7,2,50,26,9,7,7,192,355,475,0.0
+47273,Yuri,Athletic Club,Defender,2048,35,0,2,8,18,6,33,27,85,145,1133,0.0
+47324,Sandro Ramírez,Las Palmas,Attacker,2046,31,9,3,40,28,16,27,16,98,208,543,0.0
+1700,Iván Martín,Girona,Midfielder,2044,32,1,1,6,22,26,31,11,75,176,1358,0.0
+740,Javi Sánchez,Valladolid,Defender,2031,25,2,0,10,6,2,26,22,65,120,1150,1000.0
+46662,Moncayola,Osasuna,Midfielder,2022,32,0,0,17,34,3,65,11,91,179,852,0.0
+15900,A. Mumin,Rayo Vallecano,Defender,2020,24,2,1,10,1,4,37,23,84,150,1077,0.0
+414,Omar Mascarell,Mallorca,Midfielder,2009,37,1,0,6,3,10,27,51,93,182,951,0.0
+183799,Nico Williams,Athletic Club,Attacker,1998,29,5,5,40,40,70,28,7,143,347,579,0.0
+41157,André Almeida,Valencia,Midfielder,1998,34,0,4,12,43,22,49,8,114,242,861,0.0
+20600,R. Perraud,Real Betis,Defender,1998,28,2,2,13,16,11,36,22,100,199,876,0.0
+181421,A. Ezzalzouli,Real Betis,Attacker,1995,33,2,2,52,28,46,37,7,147,304,692,0.0
+31,J. Giménez,Atletico Madrid,Defender,1994,35,0,1,5,2,2,26,27,79,144,1356,1610.0
+46854,Viti Rozada,Las Palmas,Midfielder,1988,29,0,2,3,12,9,73,27,130,203,694,0.0
+37938,S. Becker,Real Sociedad,Attacker,1987,48,4,2,36,16,6,6,2,56,122,488,0.0
+286084,Sergi Altimira,Real Betis,Midfielder,1977,32,0,1,15,22,16,61,23,122,229,1248,0.0
+133,C. Lenglet,Atletico Madrid,Defender,1976,23,2,1,7,5,3,27,21,86,159,1356,1173.0
+18906,Ayoze Pérez,Villarreal,Attacker,1976,30,19,2,57,32,34,27,8,113,253,397,0.0
+47348,Borja Iglesias,Celta Vigo,Attacker,1964,37,11,3,39,19,11,10,7,67,197,473,0.0
+122956,Diego Conde,Villarreal,Goalkeeper,1963,33,0,1,0,2,0,2,1,4,6,528,0.0
+127426,Pol Lozano,Espanyol,Midfielder,1960,30,0,1,5,17,5,53,22,82,214,799,0.0
+308678,Dário Essugo,Las Palmas,Midfielder,1952,27,1,0,16,13,12,59,43,131,243,947,0.0
+47309,Guevara,Alaves,Midfielder,1951,38,0,1,10,12,7,48,13,102,230,978,0.0
+184226,Yeremy Pino,Villarreal,Midfielder,1949,35,4,7,17,38,25,60,8,127,269,654,0.0
+323935,G. Simeone,Atletico Madrid,Attacker,1942,33,2,6,19,25,30,27,14,110,224,715,0.0
+182636,Javi López,Real Sociedad,Defender,1939,36,0,0,5,5,15,40,10,91,191,745,0.0
+10009,Rodrygo,Real Madrid,Attacker,1937,31,6,5,38,49,49,21,11,114,214,992,0.0
+50,Koke,Atletico Madrid,Midfielder,1927,33,1,1,7,16,9,46,22,79,151,1602,1452.0
+2182,V. Tsygankov,Girona,Attacker,1920,28,2,5,23,33,14,19,15,70,159,729,0.0
+1708,Dani Raba,Leganes,Attacker,1896,34,8,6,31,47,45,37,13,143,296,545,0.0
+47270,Unai Simón,Athletic Club,Goalkeeper,1890,25,0,0,0,0,0,0,1,9,10,559,0.0
+56283,Lucas Rosa,Valladolid,Defender,1890,21,0,1,5,13,14,55,28,106,192,643,0.0
+70476,M. Diarra,Alaves,Defender,1879,34,0,0,0,3,7,39,20,100,189,717,0.0
+129791,Fábio Silva,Las Palmas,Forward,1877,24,10,3,44,16,21,13,4,128,283,439,0.0
+46795,Domingos Duarte,Getafe,Defender,1869,22,1,0,2,2,0,28,16,69,117,629,0.0
+19337,O. McBurnie,Las Palmas,Attacker,1861,38,3,6,28,24,16,15,6,139,308,410,0.0
+286639,Bryan Zaragoza,Osasuna,Attacker,1856,28,1,6,32,36,57,13,4,111,238,434,0.0
+311773,S. Mouriño,Alaves,Defender,1847,32,0,1,13,7,4,42,27,107,197,663,0.0
+47109,Óscar Valentín,Rayo Vallecano,Midfielder,1844,37,0,0,2,13,5,55,22,125,268,826,0.0
+47291,Gorka Guruzeta,Athletic Club,Attacker,1842,36,7,2,49,15,11,16,9,84,241,402,0.0
+1697,Pablo Fornals,Real Betis,Midfielder,1836,28,2,0,16,38,7,21,24,60,148,1039,0.0
+754,L. Modrić,Real Madrid,Midfielder,1818,35,2,6,14,68,14,31,27,70,144,1847,1680.0
+183849,Aitor Paredes,Athletic Club,Defender,1814,34,3,0,6,2,0,14,21,51,112,945,0.0
+918,José Gayà,Valencia,Defender,1810,24,0,1,10,24,7,57,25,88,160,751,0.0
+7332,L. Sučić,Real Sociedad,Midfielder,1810,32,1,1,25,25,25,25,15,91,184,856,0.0
+47566,Javi Galán,Atletico Madrid,Defender,1791,25,0,3,7,15,28,51,11,139,273,799,0.0
+47271,Yeray,Athletic Club,Defender,1788,30,1,0,8,4,6,24,34,94,168,1177,1470.0
+48372,E. Cömert,Valladolid,Defender,1782,25,0,0,7,0,4,28,21,67,116,918,0.0
+2001,C. Larin,Mallorca,Forward,1779,32,7,2,31,8,8,12,1,114,313,308,0.0
+70315,Kirian Rodríguez,Las Palmas,Midfielder,1768,21,0,3,17,16,11,33,10,75,140,1179,1008.0
+21694,N. Aguerd,Real Sociedad,Defender,1764,21,0,0,13,6,5,30,14,115,168,1377,1197.0
+47445,Iago Aspas,Celta Vigo,Attacker,1745,30,10,5,44,38,14,13,8,68,130,843,0.0
+47463,Pepelu,Valencia,Midfielder,1742,34,2,2,11,32,8,44,19,94,169,1121,0.0
+14341,S. Jurić,Valladolid,Midfielder,1734,26,0,0,6,4,6,47,23,113,218,753,0.0
+2061,Bryan Gil,Girona,Attacker,1733,25,3,3,24,21,39,34,11,113,243,668,0.0
+2717,A. Tuhami,Valladolid,Midfielder,1729,26,2,0,10,8,7,38,18,116,218,458,0.0
+182617,Beñat Prados,Athletic Club,Midfielder,1721,30,1,0,12,11,14,55,28,112,232,774,0.0
+182772,Juanlu Sánchez,Sevilla,Midfielder,1720,32,4,4,11,25,10,50,16,91,181,598,0.0
+47285,Unai López,Rayo Vallecano,Midfielder,1720,32,3,1,19,19,16,31,20,77,155,1186,0.0
+47494,Miguel de la Fuente,Leganes,Attacker,1719,34,1,3,27,7,8,16,3,83,264,225,0.0
+20,A. Witsel,Atletico Madrid,Midfielder,1716,52,0,2,0,4,2,32,22,92,138,1086,0.0
+18812,Adrián,Real Betis,Goalkeeper,1710,19,0,0,0,0,0,0,0,6,10,525,0.0
+47080,Jorge Sáenz,Leganes,Defender,1691,23,1,0,8,2,4,37,24,95,177,893,0.0
+341640,Raúl Asencio,Real Madrid,Defender,1671,26,0,1,3,6,6,22,16,77,112,979,0.0
+157988,Sergio Carreira,Celta Vigo,Defender,1657,23,0,4,7,16,14,29,17,53,121,711,0.0
+162122,Adrià Alti,Leganes,Defender,1646,36,0,0,5,11,10,41,15,91,170,491,0.0
+67972,C. Gallagher,Atletico Madrid,Midfielder,1637,37,3,3,17,13,17,46,20,111,227,814,0.0
+128398,Oihan Sancet,Athletic Club,Midfielder,1628,30,15,1,38,21,24,13,5,73,176,544,0.0
+329728,Marc Casadó,Barcelona,Midfielder,1623,30,1,3,8,9,4,46,24,94,177,1352,1560.0
+47361,D. Brašanac,Leganes,Midfielder,1612,30,1,2,8,9,2,27,17,62,158,486,0.0
+47554,Adri Embarba,Rayo Vallecano,Attacker,1607,35,1,1,27,20,22,42,14,98,235,468,0.0
+1264,Y. Sabaly,Real Betis,Defender,1589,29,0,1,4,11,8,40,14,69,129,788,0.0
+6503,N. Molina,Atletico Madrid,Defender,1581,36,0,3,8,13,15,44,14,77,143,967,0.0
+8518,M. Sylla,Valladolid,Attacker,1581,29,5,1,18,13,5,9,3,88,195,265,0.0
+329720,Hugo Álvarez,Celta Vigo,Midfielder,1570,34,4,3,16,18,32,25,8,79,175,851,0.0
+126936,Samuel Lino,Atletico Madrid,Forward,1562,31,3,4,29,22,27,32,9,103,201,757,0.0
+47275,De Marcos,Athletic Club,Defender,1562,26,0,4,7,19,4,33,16,50,108,759,0.0
+8492,A. Sørloth,Atletico Madrid,Forward,1560,35,20,2,65,13,14,9,1,134,263,348,0.0
+619,Eric García,Barcelona,Defender,1555,29,2,3,11,6,4,36,16,73,130,1197,0.0
+48,Saúl,Sevilla,Midfielder,1555,24,1,6,31,22,10,47,20,107,225,632,0.0
+745,Isco,Real Betis,Midfielder,1551,22,9,8,23,61,27,20,11,104,222,1072,924.0
+83,A. Danjuma,Villarreal,Attacker,1548,33,4,0,56,46,46,16,4,98,240,710,0.0
+47440,Brais Méndez,Real Sociedad,Midfielder,1548,32,3,2,22,23,13,24,7,100,244,745,0.0
+143,Carles Aleñá,Alaves,Midfielder,1547,24,0,4,18,38,24,38,4,128,220,878,0.0
+181582,Copete,Mallorca,Defender,1537,34,0,0,5,0,4,30,17,73,118,755,0.0
+166,J. Foyth,Villarreal,Defender,1517,19,1,0,14,7,4,25,18,75,130,923,798.0
+72048,C. Özkacar,Valencia,Defender,1511,39,0,0,4,2,0,18,36,44,102,782,0.0
+312990,Roberto Fernández,Espanyol,Forward,1507,19,6,0,15,8,11,4,3,74,191,257,0.0
+3246,N. Pépé,Villarreal,Forward,1495,28,3,6,29,33,27,22,5,90,189,576,0.0
+47299,Gorosabel,Athletic Club,Defender,1490,37,0,2,2,15,7,47,18,78,163,664,0.0
+47007,Ruíz de Galarreta,Athletic Club,Midfielder,1488,26,0,4,6,28,16,36,16,77,165,810,0.0
+1427,A. Sambi Lokonga,Sevilla,Midfielder,1473,22,0,2,10,19,4,22,9,74,131,885,0.0
+47298,Elustondo,Real Sociedad,Defender,1463,30,0,0,3,4,3,20,12,70,134,878,0.0
+278619,Luíz Júnior,Villarreal,Goalkeeper,1457,17,0,0,0,0,0,0,0,12,13,395,0.0
+1578,G. Lo Celso,Real Betis,Midfielder,1456,25,8,3,31,43,21,35,5,123,209,862,0.0
+547,D. van de Beek,Girona,Midfielder,1438,32,2,2,10,18,6,29,10,52,118,436,0.0
+67955,Carles Pérez,Getafe,Attacker,1436,38,3,0,18,17,21,33,6,78,217,292,0.0
+183699,Urko González,Espanyol,Midfielder,1429,18,0,4,6,20,12,92,16,166,302,854,0.0
+46967,Juan Cruz,Osasuna,Defender,1424,36,0,0,4,2,1,22,6,34,70,503,0.0
+47052,Álex Muñoz,Las Palmas,Defender,1420,21,3,0,8,7,2,39,16,78,153,627,0.0
+47389,Joan Jordán,Alaves,Midfielder,1415,25,5,2,12,32,6,32,10,65,127,805,0.0
+281795,Y. Asprilla,Girona,Midfielder,1415,27,3,1,25,26,26,22,7,75,147,543,0.0
+46979,Iván Sánchez,Valladolid,Forward,1412,32,2,1,11,24,28,37,14,124,196,455,0.0
+320517,Pablo Durán,Celta Vigo,Attacker,1411,37,4,4,21,17,12,17,8,60,179,372,0.0
+744,Brahim Díaz,Real Madrid,Midfielder,1405,31,4,2,22,23,25,23,5,85,170,638,0.0
+126,Iñaki Peña,Barcelona,Goalkeeper,1395,16,0,0,0,0,0,0,0,1,3,551,0.0
+162028,Juanmi Latasa,Valladolid,Attacker,1393,28,3,0,29,13,8,4,0,135,255,254,0.0
+8587,S. Amallah,Valladolid,Midfielder,1387,24,3,1,19,13,37,31,14,101,206,369,0.0
+298064,David Torres,Valladolid,Defender,1386,18,0,0,1,1,2,14,11,39,80,698,0.0
+107194,Antonio Sánchez,Mallorca,Midfielder,1384,33,0,0,11,5,14,28,18,59,131,475,0.0
+9971,Antony,Real Betis,Attacker,1364,17,5,2,30,38,23,25,9,79,178,707,0.0
+182592,Jorge Herrando,Osasuna,Defender,1363,18,1,0,9,0,1,14,12,46,83,700,0.0
+18949,Oriol Romeu,Girona,Midfielder,1358,25,0,0,3,8,4,36,13,71,145,876,0.0
+155,Abel Ruiz,Girona,Forward,1357,23,4,0,16,8,7,6,4,35,91,264,0.0
+187987,Ramón Terrats,Villarreal,Midfielder,1352,26,4,2,34,32,46,42,16,160,318,618,0.0
+46672,Rui Silva,Real Betis,Goalkeeper,1350,15,0,0,0,2,0,0,0,4,6,452,0.0
+269163,W. Swedberg,Celta Vigo,Midfielder,1347,33,4,5,24,16,9,23,3,72,159,343,0.0
+1701,Manu Morlanes,Mallorca,Midfielder,1341,23,0,0,7,10,3,45,23,71,129,692,0.0
+324750,Carlos Martín,Alaves,Attacker,1335,26,2,2,19,13,9,43,5,94,225,372,0.0
+47416,Óscar Rodríguez,Leganes,Midfielder,1319,29,1,4,23,19,21,32,21,90,186,490,0.0
+431890,Juan Herzog,Las Palmas,Defender,1316,19,0,0,10,0,0,11,19,63,102,640,0.0
+47119,Aitor Ruibal,Real Betis,Defender,1307,29,1,3,11,21,13,34,14,72,145,493,0.0
+47277,Unai Núñez,Athletic Club,Defender,1289,43,0,0,2,2,4,20,32,62,112,650,0.0
+1631,R. Rodríguez,Real Betis,Defender,1279,35,0,1,3,7,4,29,8,66,110,615,0.0
+332308,Unai Gómez,Athletic Club,Midfielder,1276,36,1,3,13,10,10,12,2,69,147,281,0.0
+291964,A. Güler,Real Madrid,Midfielder,1274,28,3,4,25,39,19,30,7,87,153,815,0.0
+313651,Hugo Sotelo,Celta Vigo,Midfielder,1269,36,0,0,2,19,8,28,5,48,115,967,0.0
+290106,Pablo Marín,Real Sociedad,Midfielder,1265,34,1,2,14,14,20,25,5,79,161,451,0.0
+851,W. Szczęsny,Barcelona,Goalkeeper,1260,28,0,0,0,0,0,1,0,2,3,363,0.0
+47317,Barrenetxea,Real Sociedad,Attacker,1258,33,1,3,18,16,26,26,11,72,199,461,0.0
+46709,Álvaro Tejero,Espanyol,Defender,1257,37,1,4,15,33,3,14,12,46,104,448,0.0
+340279,Vitor Roque,Real Betis,Attacker,1237,22,4,0,31,12,10,11,7,66,187,188,0.0
+20520,I. Balliu,Rayo Vallecano,Defender,1225,25,0,0,0,7,3,17,13,49,109,466,0.0
+1461,Denis Suárez,Villarreal,Midfielder,1220,52,2,2,14,28,20,24,6,60,112,518,0.0
+46887,Pedro Díaz,Rayo Vallecano,Midfielder,1220,38,3,0,22,26,19,23,7,53,113,517,0.0
+748,Dani Ceballos,Real Madrid,Midfielder,1218,23,0,0,5,22,8,41,14,81,124,1328,1242.0
+183848,Julen Agirrezabala,Athletic Club,Goalkeeper,1207,36,0,0,0,0,0,0,0,6,10,356,0.0
+47464,Campaña,Las Palmas,Midfielder,1206,25,0,3,4,14,8,21,19,64,107,792,0.0
+314,Raúl Albiol,Villarreal,Defender,1199,28,0,0,0,0,0,10,6,45,74,812,1344.0
+107153,Kike Pérez,Valladolid,Midfielder,1198,19,2,0,14,17,8,37,7,78,160,522,0.0
+1323,Dani Olmo,Barcelona,Midfielder,1194,26,9,3,32,27,23,16,5,73,154,610,0.0
+340626,Fermín,Barcelona,Midfielder,1193,30,6,4,30,27,23,16,5,68,173,572,0.0
+122233,Marcos André,Valladolid,Attacker,1192,22,1,2,17,10,18,10,3,102,205,205,0.0
+184481,Diego García,Leganes,Attacker,1190,28,3,0,22,6,3,1,3,70,199,184,0.0
+286559,Carlos Domínguez,Celta Vigo,Defender,1187,37,0,0,3,2,2,24,12,64,93,961,1961.0
+162434,Alejandro Francés,Girona,Defender,1183,36,0,0,1,4,7,36,17,63,115,690,0.0
+162126,Peque Fernández,Sevilla,Attacker,1164,37,1,1,10,12,11,18,8,62,158,338,0.0
+162931,Fran Pérez,Valencia,Midfielder,1157,57,0,0,10,14,16,34,6,84,178,392,0.0
+47582,C. Hernández,Real Betis,Attacker,1149,16,5,1,28,14,16,15,7,69,142,295,0.0
+52,Sergio Camello,Rayo Vallecano,Attacker,1138,23,3,2,23,19,13,10,4,44,114,254,0.0
+122657,R. Nteka,Rayo Vallecano,Midfielder,1137,24,3,0,14,9,6,16,4,77,196,217,0.0
+443162,Jesús Rodríguez,Real Betis,Attacker,1128,24,2,0,15,8,30,17,6,88,192,307,0.0
+311344,A. Véliz,Espanyol,Attacker,1118,27,1,0,19,2,1,1,4,88,181,185,0.0
+288112,Willy Kambwala Ndengushi,Villarreal,Defender,1114,30,0,0,3,1,5,18,10,38,68,576,0.0
+538,F. de Jong,Barcelona,Midfielder,1105,28,2,2,3,21,4,17,14,47,82,1085,1148.0
+336998,A. Boiro,Athletic Club,Defender,1104,36,0,0,3,5,8,19,11,51,109,372,0.0
+47303,Aihen Muñoz,Real Sociedad,Defender,1104,35,0,0,4,3,7,24,14,65,119,459,0.0
+47472,Borja Mayoral,Getafe,Attacker,1100,24,5,1,14,8,6,5,2,43,127,242,0.0
+68483,B. Yıldırım,Getafe,Forward,1099,22,1,0,15,9,7,10,1,108,228,178,0.0
+2207,E. Camavinga,Real Madrid,Midfielder,1096,20,1,2,4,11,14,42,18,107,180,762,0.0
+1304,D. Horkaš,Las Palmas,Goalkeeper,1083,13,0,0,0,0,1,0,0,2,3,468,0.0
+2039,Juan Berrocal,Getafe,Defender,1076,33,0,0,3,1,0,14,15,46,83,382,0.0
+2617,C. Stuani,Girona,Attacker,1068,38,11,2,30,6,2,9,7,39,100,151,0.0
+25375,T. Asano,Mallorca,Attacker,1067,23,2,1,23,6,6,13,6,40,104,199,0.0
+46799,Edu Expósito,Espanyol,Midfielder,1052,24,0,2,15,28,15,23,15,71,140,413,0.0
+31406,U. Sadiq,Valencia,Attacker,1049,34,5,0,4,2,10,4,2,34,94,90,0.0
+931,Ferran Torres,Barcelona,Attacker,1042,28,9,6,35,19,11,9,4,36,72,317,0.0
+297742,Antoniu Roca,Espanyol,Attacker,1042,35,0,1,6,7,29,22,8,80,157,195,0.0
+47306,Álex Sola,Getafe,Midfielder,1036,35,0,1,9,9,21,21,7,86,207,222,0.0
+181701,Gerard Martín,Barcelona,Defender,1034,37,1,3,5,12,4,21,15,48,84,653,0.0
+162026,Marvin Park,Las Palmas,Defender,1029,23,0,0,3,6,2,25,15,54,127,384,0.0
+46654,Aridane,Rayo Vallecano,Defender,1024,14,0,0,8,2,3,13,5,66,94,527,0.0
+46764,Brian Oliván,Espanyol,Defender,1016,17,0,1,5,15,1,13,11,23,57,330,0.0
+296667,Gavi,Barcelona,Midfielder,1014,28,1,1,4,15,6,30,10,79,157,724,0.0
+309364,Coba,Getafe,Attacker,1014,30,1,1,14,9,18,29,8,76,173,259,0.0
+47181,Toni Martínez,Alaves,Forward,1013,28,4,0,37,11,9,10,0,109,211,230,0.0
+653,F. Mendy,Real Madrid,Defender,1009,25,0,1,0,3,3,17,9,31,53,599,1000.0
+122230,Manu Fuster,Las Palmas,Midfielder,990,28,2,1,15,28,5,19,4,64,126,540,0.0
+47418,Mikel Vesga,Athletic Club,Midfielder,980,25,0,0,5,12,8,21,15,58,119,523,0.0
+310187,Stefan Bajčetić,Las Palmas,Midfielder,976,14,1,0,3,7,11,29,15,70,135,409,0.0
+39121,C. Ejuke,Sevilla,Attacker,969,29,2,1,18,21,48,18,5,86,167,410,0.0
+361385,Yarek Gasiorowski,Valencia,Defender,956,38,0,0,3,3,0,20,27,46,68,462,0.0
+22225,Reinildo,Atletico Madrid,Defender,950,19,0,0,1,2,3,18,16,49,103,518,0.0
+61774,O. Óskarsson,Real Sociedad,Attacker,949,25,3,0,17,5,2,6,2,45,128,185,0.0
+258,Juan Bernat,Villarreal,Defender,946,24,0,2,2,11,15,28,3,67,131,274,0.0
+286796,Damián Rodríguez,Celta Vigo,Midfielder,944,36,0,0,0,17,0,14,7,23,57,785,1512.0
+150,Arthur,Girona,Midfielder,942,15,0,0,3,5,8,25,8,60,103,711,660.0
+372,Éder Militão,Real Madrid,Defender,940,12,1,1,7,6,5,19,12,53,94,706,624.0
+183744,Beñat Turrientes,Real Sociedad,Midfielder,940,34,0,0,6,3,13,15,5,61,120,432,0.0
+47320,Juanmi,Real Betis,Attacker,935,24,0,0,24,8,8,28,6,68,168,268,0.0
+162175,Jesús Vázquez,Valencia,Defender,928,35,0,0,3,3,13,23,10,60,123,319,0.0
+435552,Pau Navarro,Villarreal,Defender,917,38,0,0,1,1,3,23,4,43,93,514,0.0
+30770,A. Candela,Valladolid,Defender,910,16,0,0,1,6,6,9,5,25,59,356,0.0
+47341,Marc Roca,Real Betis,Midfielder,909,14,2,2,8,12,4,20,14,34,78,526,0.0
+405073,Jon Martín,Real Sociedad,Defender,900,37,0,1,8,4,0,11,7,64,96,539,0.0
+47407,A. Nyom,Getafe,Defender,882,20,1,2,7,5,4,18,5,39,83,270,0.0
+109564,B. Miovski,Girona,Attacker,881,30,2,1,8,4,2,7,2,33,81,109,0.0
+2280,César Azpilicueta,Atletico Madrid,Defender,877,31,1,0,3,3,1,25,5,46,76,583,0.0
+2060,M. El Haddadi,Leganes,Forward,877,25,4,0,19,8,7,12,1,68,151,248,0.0
+431921,Adam Aznou Ben Cheikh,Valladolid,Defender,876,13,0,0,3,6,20,28,10,76,140,264,0.0
+449509,Abdulay Bah,Valladolid,Defender,873,15,0,0,3,1,3,10,12,48,74,405,0.0
+28373,T. Nikitscher,Valladolid,Midfielder,855,13,0,0,2,2,6,18,11,48,89,311,0.0
+343202,Á. Rodríguez,Getafe,Attacker,852,30,2,0,19,5,16,10,3,150,300,229,0.0
+182603,Jon Ander Olasagasti,Real Sociedad,Midfielder,852,38,1,1,8,6,3,21,15,43,101,394,0.0
+51241,T. Conechny,Alaves,Attacker,851,31,1,0,17,7,6,15,6,55,135,283,0.0
+182546,Jon Pacheco,Real Sociedad,Defender,851,29,0,0,0,1,1,15,9,39,77,491,0.0
+46759,A. Espino,Rayo Vallecano,Defender,841,29,0,1,8,5,5,41,12,75,139,388,0.0
+47414,Gumbau,Rayo Vallecano,Midfielder,841,22,0,1,11,17,1,17,5,46,101,376,0.0
+22235,J. Bamba,Celta Vigo,Attacker,814,16,0,1,11,12,15,12,5,50,103,324,0.0
+53,Á. Correa,Atletico Madrid,Attacker,796,34,4,1,22,15,13,9,4,34,110,252,0.0
+47574,Moi Gómez,Osasuna,Midfielder,789,35,0,0,1,10,12,12,6,36,81,450,0.0
+1482,Thierry Correia,Valencia,Defender,771,11,0,0,7,5,10,26,3,54,99,338,0.0
+47276,Lekue,Athletic Club,Defender,768,38,0,0,1,8,6,15,9,29,56,343,0.0
+47520,Portu,Girona,Attacker,766,27,1,2,6,14,4,13,0,37,73,207,0.0
+47391,Rubén Peña,Osasuna,Defender,763,25,0,0,9,13,11,12,7,37,110,230,0.0
+108519,Mateu Morey,Mallorca,Defender,763,34,0,0,1,4,9,22,18,49,96,316,0.0
+101814,R. Araújo,Barcelona,Defender,759,12,1,1,4,4,0,12,9,48,81,718,660.0
+287680,Maroan Sannadi,Athletic Club,Attacker,751,17,1,1,16,7,12,4,1,59,133,154,0.0
+47016,Álvaro Fernández,Sevilla,Goalkeeper,746,38,0,0,0,1,0,0,0,3,4,291,0.0
+47013,Rafa Mir,Valencia,Attacker,743,20,1,2,21,4,2,10,5,31,89,191,0.0
+47511,Juanpe,Girona,Defender,739,38,0,0,2,3,0,8,8,35,51,575,1710.0
+47478,Fernando Calero,Espanyol,Defender,738,31,1,0,2,3,0,18,16,39,65,374,0.0
+128985,Iker Losada,Celta Vigo,Attacker,731,29,2,0,6,10,4,8,2,16,56,244,0.0
+331004,Chuky San José,Valladolid,Midfielder,726,18,2,0,14,8,4,8,0,24,53,137,0.0
+1707,Gerard Moreno,Villarreal,Attacker,716,17,3,2,21,17,18,7,2,53,96,291,0.0
+3033,C. Bakambu,Real Betis,Forward,710,25,2,2,22,9,1,6,0,26,94,125,0.0
+2202,H. Traoré,Real Sociedad,Defender,706,17,0,1,0,3,5,19,9,36,68,374,0.0
+146751,Raúl García,Osasuna,Attacker,704,33,4,0,20,3,11,12,1,52,106,153,0.0
+46740,Stoichkov,Alaves,Attacker,695,16,0,1,8,7,6,13,1,40,84,199,0.0
+26845,T. Douvikas,Celta Vigo,Attacker,692,22,3,1,15,3,4,8,3,53,115,105,0.0
+391822,Fer López,Celta Vigo,Attacker,690,20,2,0,11,14,18,9,2,37,103,255,0.0
+47579,E. Ávila,Real Betis,Attacker,687,24,2,0,16,16,5,8,2,37,77,197,0.0
+21709,E. Loiodice,Las Palmas,Midfielder,678,17,0,0,6,5,4,17,10,34,78,432,0.0
+48471,R. Vargas,Sevilla,Midfielder,677,12,2,1,12,13,12,7,3,35,78,201,0.0
+6638,F. Garcés,Alaves,Defender,676,20,0,0,2,3,0,6,5,22,44,196,0.0
+127,M. ter Stegen,Barcelona,Goalkeeper,675,11,0,0,0,0,0,0,0,3,4,211,0.0
+2042,Sergi Gómez,Espanyol,Defender,670,12,0,0,1,0,0,8,7,19,47,349,0.0
+916,M. Diakhaby,Valencia,Defender,659,18,2,0,10,1,3,8,10,33,46,330,0.0
+190489,Álvaro Djaló,Athletic Club,Forward,657,17,1,0,9,4,14,8,1,46,114,113,0.0
+920,Toni Lato,Mallorca,Defender,650,30,0,0,0,7,0,16,6,26,55,235,0.0
+2459,D. Machís,Valladolid,Forward,643,18,0,1,8,8,5,5,5,30,59,192,0.0
+128478,W. Cheddira,Espanyol,Attacker,641,34,1,1,10,6,4,5,1,51,122,102,0.0
+2671,Jaime Mata,Las Palmas,Attacker,637,30,0,0,13,3,5,7,3,52,112,176,0.0
+1364,Jaílson,Celta Vigo,Midfielder,630,23,0,0,2,1,3,13,9,39,68,475,0.0
+47400,A. Lunin,Real Madrid,Goalkeeper,630,7,0,1,0,1,0,1,0,4,4,171,0.0
+179139,Leo Román,Mallorca,Goalkeeper,630,7,0,0,0,0,1,0,0,2,2,222,0.0
+885,E. Bailly,Villarreal,Defender,627,12,0,0,2,0,3,12,6,27,43,317,0.0
+719,F. Grillitsch,Valladolid,Midfielder,622,13,0,0,4,8,10,11,4,38,64,343,0.0
+129657,Enric Franquesa,Leganes,Defender,614,12,1,0,3,2,9,18,4,38,64,164,0.0
+733,Dani Carvajal,Real Madrid,Defender,611,8,1,0,2,5,2,12,10,27,47,402,352.0
+2924,A. Januzaj,Las Palmas,Midfielder,608,18,2,1,8,18,14,10,2,50,105,273,0.0
+40419,A. Sedlar,Alaves,Defender,600,9,0,0,1,0,0,18,10,32,50,234,0.0
+8683,I. Cardona,Espanyol,Attacker,599,16,1,1,9,9,3,10,4,29,67,143,0.0
+1650,Suso,Sevilla,Midfielder,597,16,0,2,10,22,14,10,3,42,88,318,0.0
+386859,Héctor Fort,Barcelona,Defender,596,35,0,0,2,10,2,13,8,19,52,432,0.0
+290740,Ilias Akhomach,Villarreal,Forward,587,11,1,0,14,9,18,12,2,57,105,164,0.0
+1926,J. Aidoo,Celta Vigo,Defender,584,9,0,0,0,0,0,2,0,2,4,14,0.0
+182621,Iker Muñoz,Osasuna,Midfielder,584,27,0,1,7,6,2,5,4,29,63,286,0.0
+329722,Yoel Lago,Celta Vigo,Defender,583,16,0,1,0,1,3,12,5,27,53,423,880.0
+1439,Héctor Bellerín,Real Betis,Defender,578,9,0,2,1,8,6,13,6,25,48,273,0.0
+67940,José Gragera,Espanyol,Midfielder,572,10,0,0,1,1,0,25,5,44,79,216,0.0
+433,Marcão,Sevilla,Defender,565,12,0,0,0,0,2,10,7,36,56,314,0.0
+513776,Y. Diomande,Leganes,Attacker,551,10,2,1,7,14,23,14,8,56,114,177,0.0
+2036,Juan Soriano,Leganes,Goalkeeper,540,6,0,0,0,0,0,1,0,4,4,165,0.0
+41320,André Ferreira,Valladolid,Goalkeeper,540,6,0,0,0,0,0,0,0,0,1,169,0.0
+156488,Dani Cárdenas,Rayo Vallecano,Goalkeeper,540,38,0,0,0,0,0,0,0,1,1,157,0.0
+119232,Dani Gómez,Valencia,Attacker,526,14,2,0,12,1,3,3,3,21,63,81,0.0
+306727,J. Solis,Girona,Midfielder,524,32,1,0,2,2,4,13,4,26,62,291,0.0
+133110,T. Nianzou,Sevilla,Defender,520,10,0,0,2,0,3,7,7,32,45,314,470.0
+18896,Javier Manquillo,Celta Vigo,Defender,520,10,0,0,0,0,0,7,7,13,40,364,0.0
+6085,C. Benavídez,Alaves,Midfielder,515,31,1,1,5,3,4,19,8,37,67,228,0.0
+136117,Rodrigo Riquelme,Atletico Madrid,Midfielder,508,16,0,1,9,15,6,11,2,28,65,227,0.0
+295383,Adrián Pica,Alaves,Defender,496,9,0,0,3,1,1,9,9,30,53,197,0.0
+47557,Ó. Trejo,Rayo Vallecano,Midfielder,489,19,1,0,5,9,8,8,4,33,101,295,0.0
+1580,William Carvalho,Real Betis,Midfielder,488,14,0,0,3,6,3,9,3,21,42,391,0.0
+122471,Jesús Owono,Alaves,Goalkeeper,486,32,0,0,0,0,1,1,0,4,5,150,0.0
+270516,Peter,Getafe,Attacker,466,38,0,0,8,4,3,11,2,34,82,105,0.0
+47111,Benito Ramírez,Las Palmas,Midfielder,463,19,0,0,5,13,3,10,1,26,64,252,0.0
+47398,Pere Milla,Espanyol,Midfielder,459,37,3,0,8,5,2,6,3,31,70,145,0.0
+1702,Pedraza,Villarreal,Defender,453,12,0,2,2,9,9,3,6,19,37,164,0.0
+21584,M. Ristić,Celta Vigo,Defender,446,10,0,1,0,4,2,7,2,14,46,186,0.0
+47195,Álvaro Aguado,Espanyol,Midfielder,435,16,0,1,5,4,5,5,4,21,37,232,0.0
+46751,Abdón Prats,Mallorca,Attacker,435,24,2,0,12,3,1,2,1,40,94,88,0.0
+364415,Jesús Santiago,Getafe,Midfielder,424,19,0,0,0,0,1,14,1,22,51,131,0.0
+2054,Jesús Navas,Sevilla,Defender,415,15,1,0,3,10,4,4,4,17,31,209,0.0
+51016,T. Buchanan,Villarreal,Attacker,413,13,1,2,5,5,10,10,1,43,74,121,0.0
+181463,Víctor Meseguer,Valladolid,Midfielder,407,14,0,0,3,1,1,10,3,26,55,185,0.0
+1826,S. Haller,Leganes,Attacker,405,8,0,0,3,1,1,2,0,34,64,90,0.0
+377122,Endrick,Real Madrid,Attacker,402,37,1,0,19,5,4,1,4,20,45,72,0.0
+2778,K. Ịheanachọ,Sevilla,Attacker,401,9,0,0,4,5,2,1,0,6,27,79,0.0
+919,Hugo Guillamón,Valencia,Midfielder,392,38,0,0,1,2,1,11,5,21,36,185,0.0
+47321,Roberto López,Leganes,Midfielder,387,13,0,1,5,10,2,7,1,13,37,178,0.0
+183751,A. Rebbach,Alaves,Attacker,384,8,0,0,3,6,3,3,0,13,49,100,0.0
+19352,Sergi Canós,Valencia,Midfielder,380,34,0,1,9,4,1,11,6,23,65,136,0.0
+104793,A. Ndiaye,Valladolid,Attacker,373,13,0,1,5,6,5,2,2,15,44,99,0.0
+47527,S. Dimitrievski,Valencia,Goalkeeper,360,38,0,0,0,0,0,0,0,0,0,108,0.0
+47427,Iván Villar,Celta Vigo,Goalkeeper,360,4,0,0,0,0,0,0,0,1,2,103,0.0
+179996,Fran Vieites,Real Betis,Goalkeeper,360,4,0,0,1,0,0,0,0,3,3,103,0.0
+411702,Pau Cabanes,Villarreal,Attacker,357,27,1,0,4,2,8,16,0,36,82,136,0.0
+10561,Henrique,Valladolid,Defender,354,7,0,0,1,2,3,6,3,19,35,175,0.0
+334574,Ángel Ortiz,Real Betis,Attacker,353,7,0,1,2,3,4,12,5,27,54,170,0.0
+47495,Sergi Guardiola,Rayo Vallecano,Attacker,348,16,0,0,11,5,0,5,1,18,47,80,0.0
+263530,Pau Victor,Barcelona,Forward,322,20,2,1,10,8,7,3,2,16,43,114,0.0
+104853,Asier Villalibre,Alaves,Attacker,321,16,1,1,7,1,2,2,1,33,70,67,0.0
+312468,Álex Padilla,Athletic Club,Goalkeeper,319,5,0,0,0,0,0,0,0,2,2,105,0.0
+5974,J. Chicco,Leganes,Midfielder,316,37,0,1,1,2,3,11,4,19,38,134,0.0
+505,D. Alaba,Real Madrid,Defender,316,12,0,0,0,1,0,1,6,5,8,222,0.0
+285909,Pablo Torre,Barcelona,Midfielder,308,10,3,1,4,7,2,5,2,15,33,164,0.0
+46667,Kike Barja,Osasuna,Attacker,308,15,0,1,3,10,7,5,3,21,51,71,0.0
+482473,Marc Domenech,Mallorca,Attacker,305,22,0,0,5,5,1,4,0,15,34,46,0.0
+47514,Valery,Mallorca,Defender,294,18,2,0,3,1,1,8,0,11,28,95,0.0
+46828,Iván Jaime,Valencia,Midfielder,292,9,0,0,3,4,5,8,2,27,53,98,0.0
+340152,S. Idumbo-Muzambo,Sevilla,Midfielder,290,36,1,1,3,6,9,9,4,26,49,72,0.0
+319572,V. Barco,Sevilla,Midfielder,286,7,0,0,5,6,3,15,2,23,45,134,0.0
+400948,Assane Diao,Real Betis,Attacker,281,18,1,2,6,8,2,5,0,19,45,60,0.0
+570,F. Cervi,Celta Vigo,Forward,278,7,0,0,0,5,1,8,8,14,31,108,0.0
+325415,N. Aberdin,Getafe,Defender,270,14,0,0,1,1,2,6,0,24,36,60,0.0
+898,Ander Herrera,Athletic Club,Midfielder,268,8,0,0,6,2,2,8,2,16,30,198,0.0
+197196,Ramón Martínez,Sevilla,Defender,261,18,1,0,3,1,1,6,2,16,22,122,0.0
+336674,G. Misehouy,Girona,Midfielder,260,28,1,0,4,4,7,1,0,13,29,95,0.0
+332304,Raúl Chasco,Valladolid,Defender,258,25,0,0,0,2,0,8,4,10,26,80,0.0
+437643,Peio Canales,Athletic Club,Midfielder,255,8,0,0,2,6,4,3,1,9,22,96,0.0
+2282,A. Christensen,Barcelona,Defender,252,12,0,0,1,1,0,6,4,17,25,220,480.0
+433396,Marc Bernal,Barcelona,Midfielder,244,3,0,0,1,1,2,8,1,14,28,161,147.0
+402168,Arkaitz Mariezkurrena,Real Sociedad,Attacker,244,14,2,0,7,2,3,1,1,9,36,63,0.0
+135775,Ansu Fati,Barcelona,Attacker,236,22,0,0,8,4,4,4,1,12,33,121,0.0
+162170,Hugo Novoa,Alaves,Attacker,234,25,0,0,1,2,3,8,0,13,30,52,0.0
+325140,J. Smith,Espanyol,Midfielder,210,5,0,0,0,1,1,9,4,15,25,60,0.0
+64256,A. Pelmard,Las Palmas,Defender,205,9,0,0,0,1,1,5,2,10,14,98,0.0
+386305,Jacobo Ramón Naveros,Real Madrid,Defender,203,16,1,0,1,1,0,7,3,16,26,91,0.0
+263812,L. Romero,Alaves,Attacker,197,18,0,0,1,4,1,4,1,10,24,39,0.0
+438284,Rafel Bauzà,Espanyol,Midfielder,182,17,0,0,1,0,1,5,0,9,23,54,0.0
+2465,J. Musso,Atletico Madrid,Goalkeeper,180,2,0,0,0,0,0,0,0,1,1,48,0.0
+24760,G. Mamardashvili,Valencia,Goalkeeper,180,2,0,0,0,2,0,2,0,12,16,943,0.0
+668,N. Fekir,Real Betis,Attacker,180,2,0,1,5,6,0,3,0,10,26,72,0.0
+189832,Unai Marrero,Real Sociedad,Goalkeeper,180,38,0,0,0,0,0,0,0,0,0,45,0.0
+131492,Aritz Arambarri,Leganes,Defender,178,2,0,0,0,0,0,1,3,7,15,67,0.0
+1911,L. Ocampos,Sevilla,Midfielder,176,2,0,1,3,3,2,3,0,11,25,83,0.0
+396624,Sergi Domínguez,Barcelona,Defender,173,19,0,0,0,0,0,1,4,2,7,178,1064.0
+162944,Duk,Leganes,Attacker,170,10,0,0,2,5,10,8,1,33,57,41,0.0
+195962,Chiquinho,Mallorca,Forward,160,8,0,0,4,3,5,1,1,14,46,23,0.0
+506254,I. Alani,Valladolid,Midfielder,159,3,0,0,1,0,1,12,1,21,28,84,0.0
+413502,Mateo Flores,Real Betis,Midfielder,153,21,0,0,0,0,0,4,2,5,14,68,0.0
+331607,Manu Bueno,Sevilla,Midfielder,144,18,1,0,4,0,1,4,0,8,15,73,0.0
+517,J. Rodríguez,Rayo Vallecano,Midfielder,143,6,0,0,2,2,5,3,1,11,20,83,0.0
+161963,Germán Valera,Valencia,Attacker,142,8,0,0,2,1,3,1,3,9,18,40,0.0
+741,Vallejo,Real Madrid,Defender,136,4,0,1,0,2,0,0,2,3,6,67,0.0
+57446,A. Adams,Sevilla,Attacker,135,4,0,0,2,0,1,0,0,7,18,27,0.0
+19070,M. Aarons,Valencia,Defender,124,18,0,0,0,1,1,4,0,9,14,50,0.0
+47419,José Arnáiz,Osasuna,Attacker,122,15,0,0,3,3,0,4,3,10,20,48,0.0
+47393,Marc Cardona,Las Palmas,Attacker,121,11,0,0,1,0,1,4,0,8,27,46,0.0
+163060,A. Giménez,Alaves,Goalkeeper,121,2,0,0,0,0,0,0,0,3,4,50,0.0
+46657,Nacho Vidal,Osasuna,Defender,120,5,0,0,0,0,2,2,0,8,16,35,0.0
+185477,Rodri,Real Betis,Midfielder,117,3,0,0,2,2,2,2,1,6,17,59,0.0
+388032,Carlos Guirao,Real Betis,Midfielder,112,2,0,0,0,0,0,0,0,0,0,0,0.0
+286593,Nico Serrano,Athletic Club,Attacker,110,4,0,0,2,1,3,1,1,6,21,30,0.0
+2468,G. Montiel,Sevilla,Defender,109,6,0,0,0,0,0,4,2,6,10,64,0.0
+358431,N. Mendy,Real Betis,Defender,107,13,0,0,0,0,0,0,4,2,2,53,0.0
+333292,Pelayo Fernández,Rayo Vallecano,Defender,104,25,0,0,0,0,0,0,2,3,9,28,0.0
+490848,Sergio Viera,Las Palmas,Midfielder,96,2,0,0,1,0,1,1,1,4,9,51,0.0
+37639,S. Van der Heyden,Mallorca,Defender,96,2,0,0,1,1,1,1,2,4,10,63,114.0
+200999,Keita,Getafe,Attacker,94,3,0,0,1,0,1,2,0,6,22,25,0.0
+8718,M. Caufriez,Valencia,Defender,90,1,0,0,0,0,0,1,1,3,10,14,0.0
+536,D. Sinkgraven,Las Palmas,Defender,90,5,0,0,0,1,1,5,1,9,14,57,0.0
+396475,Fran González,Real Madrid,Goalkeeper,90,25,0,0,0,0,0,0,0,0,0,17,0.0
+286561,Sergio Arribas,Real Betis,Defender,90,1,0,0,0,0,0,7,3,8,9,41,0.0
+329725,Arnau Rafús,Valladolid,Goalkeeper,90,1,0,0,0,0,0,0,0,0,0,38,0.0
+47448,Aitor Fernández,Osasuna,Goalkeeper,90,37,0,0,0,0,0,0,0,0,0,41,0.0
+45,T. Lemar,Atletico Madrid,Midfielder,87,26,0,0,2,2,0,2,0,4,11,64,0.0
+465838,Alberto Risco,Getafe,Midfielder,79,11,0,0,1,4,1,4,0,8,26,31,0.0
+439617,Z. Tassounte,Getafe,Defender,77,11,0,0,0,0,2,1,2,7,13,20,0.0
+338751,Víctor Muñoz,Real Madrid,Attacker,76,6,0,0,2,2,0,0,0,0,10,20,0.0
+439614,Iago Parente,Valladolid,Defender,72,1,0,0,0,1,0,0,0,1,1,36,0.0
+268960,A. Zakharyan,Real Sociedad,Midfielder,71,7,1,0,4,1,1,1,1,2,3,32,0.0
+327496,Rodrigo Abajas,Valencia,Defender,66,1,0,0,1,0,1,3,1,4,9,20,0.0
+46652,Unai García,Osasuna,Defender,64,3,0,0,0,0,0,0,0,4,12,38,0.0
+199042,Mario Maroto,Valladolid,Midfielder,62,2,0,1,0,1,1,0,2,2,7,39,0.0
+293604,Javi Llabrés,Mallorca,Attacker,58,1,0,0,0,1,0,0,0,2,4,20,0.0
+440413,Aingeru Olabarrieta,Athletic Club,Attacker,55,1,0,0,0,0,1,0,1,2,7,14,0.0
+336711,Gonzalo García,Real Madrid,Attacker,53,6,0,1,1,1,0,0,0,1,4,20,0.0
+47004,Fabio González,Las Palmas,Midfielder,51,2,0,0,2,0,0,0,0,1,3,52,0.0
+179153,Javi Martón,Athletic Club,Attacker,49,3,0,0,0,0,0,0,0,2,4,7,0.0
+378284,Etta Eyong,Villarreal,Attacker,46,12,1,0,2,0,0,0,0,2,3,1,0.0
+389602,Iker Almena,Girona,Attacker,46,2,0,1,1,2,2,0,0,3,5,26,0.0
+387519,Xavier Moreno Hernández,Valladolid,Attacker,46,1,0,0,0,0,0,0,0,2,4,8,0.0
+348326,Martín Tejón,Valencia,Midfielder,45,4,0,0,1,1,2,2,0,5,15,25,0.0
+293297,J. Patrick,Getafe,Midfielder,44,4,0,0,1,0,2,0,0,6,13,20,0.0
+1557,Pau López,Girona,Goalkeeper,44,1,0,0,0,0,0,0,0,1,1,22,0.0
+440339,Adrian Arnuncio,Valladolid,Attacker,44,5,0,0,2,0,0,1,0,4,6,10,0.0
+303115,E. Eto&apos;o Pineda,Rayo Vallecano,Attacker,44,10,0,0,0,0,0,0,0,6,11,5,0.0
+411424,Miquel Salas,Mallorca,Midfielder,44,15,0,0,0,0,0,3,0,7,7,25,0.0
+737,Odriozola,Real Sociedad,Defender,41,2,0,0,0,0,0,1,0,3,6,24,0.0
+371912,Dani Rodríguez,Barcelona,Attacker,38,1,0,0,2,0,0,0,0,0,1,17,0.0
+404471,Diego Martín,Las Palmas,Attacker,38,2,0,0,1,0,0,1,0,2,5,11,0.0
+335037,Diego Hormigo,Sevilla,Defender,38,1,0,0,1,0,0,0,1,2,4,7,0.0
+288800,Iker Benito,Osasuna,Attacker,35,2,0,0,0,1,0,0,1,1,5,11,0.0
+161894,N. Ünüvar,Espanyol,Forward,29,2,0,0,1,1,0,2,0,3,5,16,0.0
+47551,Raúl de Tomás,Rayo Vallecano,Forward,29,2,0,0,0,0,0,2,0,4,7,6,0.0
+338900,L. Antonetti,Sevilla,Forward,26,2,0,0,1,1,0,0,0,0,2,4,0.0
+297646,D. Luna,Mallorca,Midfielder,23,21,0,0,0,0,1,0,0,2,3,9,0.0
+333373,Gorka Rivera,Getafe,Defender,19,1,0,0,0,0,0,2,0,3,6,6,0.0
+397941,Minsu Kim,Girona,Attacker,19,3,0,0,0,0,0,1,0,2,6,10,0.0
+288525,Malcom Adu,Athletic Club,Attacker,18,1,0,0,0,0,0,0,0,0,4,8,0.0
+286271,Israel,Sevilla,Attacker,17,1,0,0,0,0,0,0,0,1,2,1,0.0
+313168,Ferrán Ruiz,Girona,Defender,17,1,0,0,0,0,0,0,1,0,1,6,0.0
+157194,Pejiño,Las Palmas,Attacker,15,1,0,0,1,0,0,1,0,1,2,6,0.0
+18902,Kenedy,Valladolid,Midfielder,14,9,0,0,1,0,0,0,0,0,2,2,0.0
+439578,David Otorbi,Valencia,Attacker,13,2,0,0,0,0,0,0,0,0,0,4,0.0
+442188,Iker Córdoba,Valencia,Defender,13,2,0,0,0,1,0,0,0,1,1,10,0.0
+335057,Darío Benavides,Sevilla,Defender,13,1,0,0,0,0,0,0,0,0,0,0,0.0
+388871,José María Andrés Baixauli,Real Madrid,Midfielder,13,7,0,0,0,0,0,0,0,1,3,1,0.0
+288074,Alberto Marí,Valencia,Attacker,12,3,0,0,0,0,0,0,0,0,1,4,0.0
+161931,Arnau Solà,Villarreal,Defender,12,1,0,0,0,0,0,0,0,0,3,2,0.0
+19026,L. de la Torre,Celta Vigo,Midfielder,11,4,0,0,0,0,0,0,0,0,3,5,0.0
+284241,José Mateo Mejía Piedrahita,Sevilla,Attacker,10,1,0,0,0,0,0,0,0,2,2,1,0.0
+1738,B. Barišić,Leganes,Defender,10,1,0,0,0,0,0,0,0,0,0,2,0.0
+391131,Reque,Villarreal,Midfielder,9,1,0,0,0,0,0,0,0,0,0,5,0.0
+412738,Dani Díaz,Real Sociedad,Attacker,9,1,0,0,0,0,0,1,0,2,4,3,0.0
+450716,Roger Hinojo,Espanyol,Defender,8,12,0,0,0,0,0,0,0,0,2,7,0.0
+307565,T. Ojeda,Villarreal,Midfielder,7,1,0,0,1,0,0,0,0,0,1,7,0.0
+349063,Luken Beitia,Real Sociedad,Defender,7,1,0,0,0,0,0,1,0,2,2,5,0.0
+377257,Endika Bujan,Athletic Club,Attacker,6,1,0,0,0,0,1,0,0,1,3,4,0.0
+192439,David Argüelles,Getafe,Defender,6,1,0,0,0,0,0,0,0,0,0,5,0.0
+481993,Valentín Pezzolesi,Las Palmas,Defender,5,1,0,0,0,0,0,0,0,0,0,5,0.0
+287652,Jon Magunazelaia,Real Sociedad,Midfielder,5,2,0,0,0,1,0,1,0,5,6,13,0.0
+46660,Javi Martínez,Osasuna,Midfielder,5,1,0,0,0,0,0,0,0,0,0,9,0.0
+453885,A. Bassinga,Las Palmas,Midfielder,3,1,0,0,0,0,0,0,0,0,2,4,0.0
+336988,Lorenzo Aguado,Real Madrid,Defender,3,2,0,0,0,0,0,0,0,0,1,0,0.0
+304383,T. Allende,Celta Vigo,Attacker,1,9,0,0,0,0,0,0,0,0,1,3,0.0
+441497,Daniel Yañez,Real Madrid,Attacker,1,1,0,0,0,0,0,0,0,1,1,0,0.0
