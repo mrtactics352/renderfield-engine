@@ -408,7 +408,7 @@ def resolve_stats():
                 p = got.get(key, (None, None))[1]
                 p = None if p is None else p[k]
                 if p is None:
-                    x[side] = 50; nulls.append("%s %s: axis set to 50" % (key, label))
+                    x[side] = 50; nulls.append("%s %s: axis set to 50" % (key, label)); P.setdefault("_axis_null", []).append([i, 0 if side == "a" else 1])
                 else:
                     x[side] = int(round(p))
             vals.append(r[side])
@@ -629,6 +629,147 @@ def _patch_radar_text():
     print("radar note: %r" % nt, flush=True)
 
 _patch_radar_text()
+RADAR6_SRC = r'''
+# ===== animated radar (replaces _radar5): sequential point pops, then strength / weak highlight pass =====
+RAD_A0=0.45; RAD_B0=2.2; RAD_STEP=0.16; RAD_GROW=0.55
+RAD_HA=4.3; RAD_HB=6.5; RAD_HEND=2.0
+TAGS={'en':('STRENGTH','WEAK'),'ar':('نقطة قوة','نقطة ضعف')}
+def _smooth(x): return ease(x)
+def _glow(fr,x,y,r,col,a):
+    r=int(r); S=r*4
+    if S<4: return
+    pt=Image.new('RGBA',(S,S),(0,0,0,0)); ImageDraw.Draw(pt).ellipse([S/2-r,S/2-r,S/2+r,S/2+r],fill=col+(int(a),))
+    pt=pt.filter(ImageFilter.GaussianBlur(r*0.6))
+    x0=int(x-S/2); y0=int(y-S/2)
+    if x0<0 or y0<0 or x0+S>fr.width or y0+S>fr.height: return
+    fr.alpha_composite(pt,(x0,y0))
+def _picks(k):
+    nul={i for i,kk in RADNULL if kk==k}
+    idx=[i for i in range(8) if i not in nul]
+    idx.sort(key=lambda i:(-RAD[i][k],i))
+    if len(idx)<4: return idx[:2],[]
+    top=idx[:2]; weak=[i for i in reversed(idx) if i not in top][:2]
+    return top,weak
+def _pill(fr,l,cx_,cy_,label,val,col,lcol,solid,kscale):
+    sz=int(30*kscale)
+    if sz<6: return
+    s=f'{label} {val}'
+    d0=ImageDraw.Draw(Image.new('RGBA',(1,1)))
+    tw=d0.textlength(s,font=font(l,sz,'ExtraBold'),**(dict(language='ar') if l=='ar' else {}))
+    pw=int(tw+sz*1.1); ph=int(sz*1.7)
+    lay=Image.new('RGBA',(pw+8,ph+8),(0,0,0,0)); dl=ImageDraw.Draw(lay)
+    if solid: dl.rounded_rectangle([4,4,pw+4,ph+4],radius=ph//2,fill=col+(240,),outline=(13,22,18,255),width=3)
+    else: dl.rounded_rectangle([4,4,pw+4,ph+4],radius=ph//2,fill=(13,22,18,235),outline=col+(255,),width=3)
+    text(lay,((pw+8)//2,(ph+8)//2),s,l,sz,(13,22,18) if solid else lcol,weight='ExtraBold')
+    x0=int(cx_-lay.width/2); y0=int(cy_-lay.height/2)
+    x0=max(0,min(fr.width-lay.width,x0)); y0=max(0,min(fr.height-lay.height,y0))
+    fr.alpha_composite(lay,(x0,y0))
+def _radar6(s,lt,f):
+    l=s.l; fr=s.r_bg.copy()
+    dx=int(12*math.sin(0.2*lt)); dy=int(9*math.cos(0.16*lt))
+    fr.alpha_composite(s.htr.crop((80+dx,80+dy,80+dx+W,80+dy+H)))
+    cx,cy,R=s.rcx,s.rcy,s.rR
+    ang=lambda i:-math.pi/2+i*math.pi/4
+    def vpt(i,v,p=1): return (cx+R*(v/100)*p*math.cos(ang(i)),cy+R*(v/100)*p*math.sin(ang(i)))
+    focA=_smooth((lt-RAD_HA)/0.3)-_smooth((lt-RAD_HB)/0.3)
+    focB=_smooth((lt-RAD_HB)/0.3)
+    dim=[1-0.62*focB,1-0.62*focA]
+    cols=[(RED,LRED,RAD_A0,RAD_HA),(BLUE,LBLUE,RAD_B0,RAD_HB)]
+    pills=[]
+    for k,(col,lcol,t0,hs) in enumerate(cols):
+        if lt<t0: continue
+        dm=dim[k]
+        done=t0+7*RAD_STEP+RAD_GROW
+        breath=1+0.025*math.sin(2.4*lt+k*2) if lt>done else 1
+        vals=[RAD[i][k] for i in range(8)]
+        pts=[vpt(i,vals[i],back((lt-t0-i*RAD_STEP)/RAD_GROW)*breath) for i in range(8)]
+        ov=Image.new('RGBA',(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
+        top,weak=_picks(k)
+        win=(lt>=hs)
+        if win:
+            for i in top+weak:
+                a=int(110*_smooth((lt-hs)/0.4)*dm)
+                od.line([(cx,cy),(cx+R*math.cos(ang(i)),cy+R*math.sin(ang(i)))],fill=col+(a,),width=9)
+        od.polygon(pts,fill=col+(int((70+(40 if win and dm>0.9 else 0))*dm),))
+        od.line(pts+[pts[0]],fill=col+(int(255*dm),),width=8,joint='curve')
+        for i,q in enumerate(pts):
+            age=lt-(t0+i*RAD_STEP)
+            if age<0: continue
+            rr=9*pop(age/0.35)
+            if age<0.55:
+                rg=10+46*_smooth(age/0.55)
+                od.ellipse([q[0]-rg,q[1]-rg,q[0]+rg,q[1]+rg],outline=col+(int(230*(1-age/0.55)*dm),),width=5)
+            od.ellipse([q[0]-rr,q[1]-rr,q[0]+rr,q[1]+rr],fill=col+(int(255*dm),),outline=(8,12,10,int(255*dm)),width=3)
+        for i,q in enumerate(pts):
+            age=lt-(t0+i*RAD_STEP)
+            if 0<age<0.4: _glow(ov,q[0],q[1],20*pop(age/0.3),lcol,200*(1-age/0.4)*dm)
+        fr.alpha_composite(ov)
+        if win:
+            ev=[(top[0],0,0.0),(top[1],0,0.5),(weak[0],1,1.0) if len(weak)>0 else None,(weak[1],1,1.5) if len(weak)>1 else None] if len(top)>1 else []
+            if len(top)==1: ev=[(top[0],0,0.0)]
+            ev=[e for e in ev if e]
+            end=hs+RAD_HEND if k==0 else 1e9
+            for i,kind,off in ev:
+                a=lt-(hs+off)
+                if a<0: continue
+                q=pts[i]
+                pulse=1+0.25*math.sin(9*a)
+                if end-lt>-0.01:
+                    _glow(fr,q[0],q[1],(26 if kind==0 else 20)*pulse*pop(a/0.3),lcol if kind==0 else col,(190 if kind==0 else 130)*(1-0.0))
+                    d2=ImageDraw.Draw(fr)
+                    rr=(15 if kind==0 else 11)*pulse*pop(a/0.3)
+                    d2.ellipse([q[0]-rr,q[1]-rr,q[0]+rr,q[1]+rr],fill=lcol if kind==0 else (13,22,18),outline=col,width=4)
+                ks=pop(a/0.3)*(1-_smooth((lt-end)/0.25))
+                u=(math.cos(ang(i)),math.sin(ang(i)))
+                v=vals[i]
+                sgn=-1 if (kind==0 and v>=55) else 1
+                off_=50
+                pills.append((q[0]+u[0]*sgn*off_,q[1]+u[1]*sgn*off_,TAGS[l][kind],v,col,lcol,kind==0,ks))
+    for p in pills: _pill(fr,l,*p)
+    parts(fr,lt,n=7,col=(255,140,130),seed=41,spd=140)
+    streaks(fr,lt,n=3,color=(255,255,255,22),spd=400,seed=27)
+    return zoomc(fr,1+0.015*min(lt,6)/6)
+_radar5=_radar6
+Scenes.radar=_radar6
+'''
+
+# ---- longer animated radar scene: new scene timeline, new radar renderer, matching audio hits ----
+OLD_S = [0.0, 3.0, 5.5, 8.0, 14.5, 21.0, 26.5]
+NEW_DUR = [2.7, 2.2, 2.2, 5.5, 5.5, 8.7, 3.2]
+NEW_S = [round(sum(NEW_DUR[:i]), 2) for i in range(7)]
+def _patch_radar_timeline():
+    names = ["cover", "rev_p", "rev_b", "stats_a", "stats_b", "radar", "verdict"]
+    s6 = open("video6.py").read()
+    old = "DUR6=[('cover',3.0),('rev_p',2.5),('rev_b',2.5),('stats_a',6.5),('stats_b',6.5),('radar',5.5),('verdict',3.5)]"
+    new = "DUR6=[" + ",".join("('%s',%s)" % (n, d) for n, d in zip(names, NEW_DUR)) + "]"
+    if old in s6:
+        open("video6.py", "w").write(s6.replace(old, new, 1))
+    elif new not in s6:
+        print("radar timeline: DUR6 patch missed", flush=True)
+    s4 = open("video4.py").read()
+    if "def _radar6" not in s4:
+        open("video4.py", "a").write("\nRADNULL=%s\n" % json.dumps(P.get("_axis_null") or []) + RADAR6_SRC)
+    ga = open("gen_audio.py").read()
+    reps = [
+     ("for t0 in (3.0,5.5): impact(t0,1.0)", "for t0 in (2.7,4.9): impact(t0,1.0)"),
+     ("for t0 in (8.0,14.5,21.0): whoosh", "for t0 in (7.1,12.6,18.1): whoosh"),
+     ("for base in (8.0,14.5):", "for base in (7.1,12.6):"),
+     ("for k in range(8): popfx(21.6+k*0.16,0.25,900+k*60,0.04)",
+      "for k in range(8): popfx(18.55+k*0.16,0.25,900+k*60,0.04); popfx(20.3+k*0.16,0.25,900+k*60,0.04)\nfor te in (22.4,22.9,23.4,23.9,24.6,25.1,25.6,26.1): stamp(te,0.4)"),
+     ("popfx(23.0,0.5,750,0.09)", "pass"),
+     ("riser(24.5,2.0,0.34)", "riser(24.9,1.9,0.34)"),
+     ("impact(26.5,1.2)", "impact(26.8,1.2)"),
+     ("stamp(27.4,0.7)", "stamp(27.7,0.7)"),
+    ]
+    for a, b in reps:
+        if a in ga:
+            ga = ga.replace(a, b, 1)
+        elif b not in ga:
+            print("radar timeline: audio patch missed %r" % a[:30], flush=True)
+    open("gen_audio.py", "w").write(ga)
+    print("radar timeline: scene starts %s" % NEW_S, flush=True)
+
+_patch_radar_timeline()
 
 import lib
 if ONLY == "9x16":
@@ -901,8 +1042,8 @@ TARGET_LINE_LUFS = -16.0
 TARGET_MIX_LUFS = -15.0
 TP_CEILING = -1.5
 DUCK = 0.33
-DEFAULT_STARTS = {"en": [0.30, 3.30, 5.80, 8.30, 14.90, 21.40, 26.90],
-                  "ar": [0.25, 3.30, 5.75, 8.10, 14.90, 21.30, 26.60]}
+DEFAULT_STARTS = {"en": [0.30, 3.00, 5.20, 7.40, 13.00, 18.50, 27.20],
+                  "ar": [0.25, 3.00, 5.15, 7.20, 13.00, 18.40, 26.90]}
 PIPER_VOICES = [("en_US-ryan-high", "en/en_US/ryan/high"), ("en_US-ryan-medium", "en/en_US/ryan/medium")]
 HF_BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 _piper = {"voice": None, "tried": False}
@@ -1057,6 +1198,10 @@ def valid_starts(lines, lang):
     try:
         ts = [float(l["t"]) for l in lines[:7]]
         if len(ts) == 7 and all(0 <= t <= 29.5 for t in ts) and all(b > a for a, b in zip(ts, ts[1:])):
+            # payload times were written for the old scene starts: keep each line's offset inside its scene
+            offs = [t - o for t, o in zip(ts, OLD_S)]
+            if all(-0.01 <= o <= 1.5 for o in offs):
+                return [round(n + max(o, 0.0), 2) for n, o in zip(NEW_S, offs)]
             return ts
     except Exception:
         pass
