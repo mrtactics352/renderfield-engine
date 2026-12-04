@@ -164,6 +164,38 @@ def fetch_cutouts(job, payload):
             print("cutout %s lookup image skipped: %s: %s" % (key, type(e).__name__, str(e)[:120]), flush=True)
 
 
+_PARTICLES = {"van", "von", "der", "den", "de", "del", "della", "da", "dos", "di",
+              "le", "la", "bin", "ibn", "al", "el", "ben"}
+
+def short_name(full):
+    """Last name token, plus the particle in front of it when that token is a lowercase
+    particle: Jude Bellingham -> BELLINGHAM, Virgil van Dijk -> VAN DIJK."""
+    toks = [t for t in (full or "").split() if t]
+    if not toks:
+        return ""
+    if len(toks) > 1 and toks[-2].lower() in _PARTICLES:
+        return (" ".join(toks[-2:])).upper()
+    return toks[-1].upper()
+
+def resolve_display_names():
+    """The short name drawn in the video. An explicit display_name wins, then the surname of
+    the player the lookup matched, then the surname of the typed name."""
+    out = {}
+    for key in ("entity_a", "entity_b"):
+        ent = (P.get("scene") or {}).get(key) or {}
+        typed = (ent.get("name") or "").strip()
+        explicit = (ent.get("display_name") or "").strip()
+        lk = (CUTOUT_DIAG.get(key) or {}).get("lookup") or {}
+        if explicit:
+            disp, src = explicit.upper(), "display_name from the payload"
+        elif lk.get("result") == "matched" and lk.get("matched"):
+            disp, src = short_name(lk["matched"]), "surname of the matched player"
+        else:
+            disp, src = short_name(typed), "surname of the typed name"
+        out[key] = {"typed": typed, "display": disp, "source": src,
+                    "matched": lk.get("matched") if lk.get("result") == "matched" else None}
+    return out
+
 def diagnostics():
     """What the app actually sent, published next to the videos so a missing field can be
     told apart from a field that arrived and failed, without reading the run log."""
@@ -174,10 +206,16 @@ def diagnostics():
         "voiceover_keys": {k: (sorted({kk for line in v for kk in line}) if isinstance(v, list) else type(v).__name__)
                            for k, v in (P.get("voiceover") or {}).items()},
         "cutouts": CUTOUT_DIAG,
+        "names": globals().get("NAMES") or {},
     }
 
 if ONLY is None:
     fetch_cutouts(JOB, P)
+    NAMES = resolve_display_names()
+    with open(os.path.join(JOB, "names.json"), "w") as f:
+        json.dump(NAMES, f, ensure_ascii=False, indent=1)
+    for k_, v_ in NAMES.items():
+        print("name %s: %r -> %r (%s)" % (k_, v_["typed"], v_["display"], v_["source"]), flush=True)
     # lib.W/H is process-global state (video6p sets the portrait canvas at import),
     # so each layout renders in its own process. Merge the partial results.
     merged = {"outputs": [], "error": None, "warnings": []}
@@ -223,6 +261,97 @@ target = str(int(P["radar"]["axes"][0]["a"]))
 v4src, n = re.subn(r"min\(91,int\(91\*ease", "min(%s,int(%s*ease" % (target, target), v4src)
 if n:
     open("video4.py", "w").write(v4src)
+
+# ---- short names: shrink the drawn name until it fits its box ----------------
+TEXT_FIT_SRC = """
+
+def text_fit(img,xy,s,lang,size,fill,maxw,stroke=0,anchor='mm',weight='ExtraBold',sf=INK,rot=0):
+    \"\"\"Draw text, shrinking the size until it fits maxw (floor 45% of size, 18 px).\"\"\"
+    d0=ImageDraw.Draw(Image.new('RGBA',(1,1)))
+    def w_at(sz):
+        f=font(lang,sz,weight)
+        return d0.textlength(s,font=f,language=('ar' if lang=='ar' else None))+2*stroke
+    cur=int(size)
+    if maxw>10 and w_at(cur)>maxw+12:
+        cur=max(int(size*maxw/max(w_at(cur),1)),int(size*0.45),18)
+        while cur>18 and w_at(cur)>maxw:
+            cur=int(cur*0.95)
+        print('name fit: %r drawn at %d instead of %d (max %d px)'%(s,cur,size,maxw),flush=True)
+    return text(img,xy,s,lang,cur,fill,stroke=stroke,anchor=anchor,weight=weight,sf=sf,rot=rot)
+"""
+
+NAME_FIT = [
+ ("video4.py",
+  "        text(fr,(480-int((1-lk)*700),190),left,s.l,130 if s.l=='en' else 150,lc,stroke=3)",
+  "        text_fit(fr,(480-int((1-lk)*700),190),left,s.l,130 if s.l=='en' else 150,lc,840,stroke=3)"),
+ ("video4.py",
+  "        text(fr,(1440+int((1-rk)*700),190),right,s.l,130 if s.l=='en' else 150,rc,stroke=3)",
+  "        text_fit(fr,(1440+int((1-rk)*700),190),right,s.l,130 if s.l=='en' else 150,rc,840,stroke=3)"),
+ ("video4.py",
+  "        text(ban,(410,82 if lang=='en' else 75),name,lang,100 if lang=='en' else 84,(255,255,255),stroke=3)",
+  "        text_fit(ban,(410,82 if lang=='en' else 75),name,lang,100 if lang=='en' else 84,(255,255,255),740,stroke=3)"),
+ ("video6.py",
+  "        text(fr,(480-int((1-lk)*700),190),left,s.l,130 if s.l=='en' else 150,lc,stroke=3)",
+  "        text_fit(fr,(480-int((1-lk)*700),190),left,s.l,130 if s.l=='en' else 150,lc,840,stroke=3)"),
+ ("video6.py",
+  "        text(fr,(1440+int((1-rk)*700),190),right,s.l,130 if s.l=='en' else 150,rc,stroke=3)",
+  "        text_fit(fr,(1440+int((1-rk)*700),190),right,s.l,130 if s.l=='en' else 150,rc,840,stroke=3)"),
+ ("video6p.py",
+  "        text(fr,(W//2-int((1-lk)*500),330),top,s.l,104 if s.l=='en' else 120,tc2,stroke=3)",
+  "        text_fit(fr,(W//2-int((1-lk)*500),330),top,s.l,104 if s.l=='en' else 120,tc2,1000,stroke=3)"),
+ ("video6p.py",
+  "        text(fr,(W//2+int((1-rk)*500),1558 if s.l=='en' else 1562),bottom,s.l,86 if s.l=='en' else 100,bc,stroke=3)",
+  "        text_fit(fr,(W//2+int((1-rk)*500),1558 if s.l=='en' else 1562),bottom,s.l,86 if s.l=='en' else 100,bc,1000,stroke=3)"),
+ ("video6p.py",
+  "        text(ban,(460,72 if s.l=='en' else 66),name,s.l,86 if s.l=='en' else 72,(255,255,255),stroke=3)",
+  "        text_fit(ban,(460,72 if s.l=='en' else 66),name,s.l,86 if s.l=='en' else 72,(255,255,255),840,stroke=3)"),
+ ("video6.py",
+  "        text(fr,(s.fx(W-370),150),tt['pedri'],l,26,LRED,weight='Bold')",
+  "        text_fit(fr,(s.fx(W-370)+70,150),tt['pedri'],l,26,LRED,300,weight='Bold',anchor='rm')"),
+ ("video6.py",
+  "        text(fr,(s.fx(W-210),150),tt['bel'],l,26,LBLUE,weight='Bold')",
+  "        text_fit(fr,(s.fx(W-210)-70,150),tt['bel'],l,26,LBLUE,234,weight='Bold',anchor='lm')"),
+ ("video6.py",
+  "        text(lay,(bx,660),tt['bel'],l,54,LBLUE)",
+  "        text_fit(lay,(bx,660),tt['bel'],l,54,LBLUE,560)"),
+ ("video6.py",
+  "        text(lay,(px,660),tt['pedri'],l,44,(200,120,110))",
+  "        text_fit(lay,(px,660),tt['pedri'],l,44,(200,120,110),500)"),
+ ("video6p.py",
+  "        text(fr,(W//2-120,532),tt['pedri'],l,24,LRED,weight='Bold')",
+  "        text_fit(fr,(W//2-120,532),tt['pedri'],l,24,LRED,230,weight='Bold')"),
+ ("video6p.py",
+  "        text(fr,(W//2+120,532),tt['bel'],l,24,LBLUE,weight='Bold')",
+  "        text_fit(fr,(W//2+120,532),tt['bel'],l,24,LBLUE,230,weight='Bold')"),
+ ("video6p.py",
+  "        text(lay,(bx,955),tt['bel'],l,48,LBLUE)",
+  "        text_fit(lay,(bx,955),tt['bel'],l,48,LBLUE,330)"),
+ ("video6p.py",
+  "        text(lay,(px,962),tt['pedri'],l,40,(200,120,110))",
+  "        text_fit(lay,(px,962),tt['pedri'],l,40,(200,120,110),300)"),
+ ("video4.py",
+  "        if lang=='en': text(bg,(lx,y0+rh//2),tt['bel'],lang,40,(60,70,200)); text(bg,(rx,y0+rh//2),tt['pedri'],lang,40,(190,50,40))",
+  "        if lang=='en': text_fit(bg,(lx,y0+rh//2),tt['bel'],lang,40,(60,70,200),500); text_fit(bg,(rx,y0+rh//2),tt['pedri'],lang,40,(190,50,40),500)"),
+ ("video4.py",
+  "        else: text(bg,(lx,y0+rh//2),tt['pedri'],lang,40,(190,50,40)); text(bg,(rx,y0+rh//2),tt['bel'],lang,40,(60,70,200))",
+  "        else: text_fit(bg,(lx,y0+rh//2),tt['pedri'],lang,40,(190,50,40),500); text_fit(bg,(rx,y0+rh//2),tt['bel'],lang,40,(60,70,200),500)"),
+ ("video4.py",
+  "        text(bg,(s.fx(260),yy+14),s.t[who],lang,34,LTXT,weight='Bold',anchor='lm' if not s.ar else 'rm')",
+  "        text_fit(bg,(s.fx(260),yy+14),s.t[who],lang,34,LTXT,380,weight='Bold',anchor='lm' if not s.ar else 'rm')"),
+]
+
+def _patch_name_fit():
+    src = open("lib.py").read()
+    if "def text_fit(" not in src:
+        open("lib.py", "w").write(src + TEXT_FIT_SRC)
+    for fn, old, new in NAME_FIT:
+        s = open(fn).read()
+        if old in s:
+            open(fn, "w").write(s.replace(old, new, 1))
+        elif new not in s:
+            print("name fit: patch missed in %s" % fn, flush=True)
+
+_patch_name_fit()
 
 import lib
 if ONLY == "9x16":
@@ -417,9 +546,22 @@ def _arval(obj, key, fallback):
     v = (obj or {}).get(key)
     return v.strip() if isinstance(v, str) and v.strip() else fallback
 
-NAME = {"en": {"a": scene["entity_a"]["name"], "b": scene["entity_b"]["name"]},
-        "ar": {"a": _arval(scene["entity_a"], "name_ar", scene["entity_a"]["name"]),
-               "b": _arval(scene["entity_b"], "name_ar", scene["entity_b"]["name"])}}
+_NAMES = {}
+try:                                  # written by the parent process after the photo lookups
+    with open(os.path.join(JOB, "names.json")) as f:
+        _NAMES = json.load(f)
+except Exception:
+    pass
+
+def _drawn(key):
+    """Short name for the video: the resolved display name, else the surname of the typed name."""
+    ent = scene[key]
+    got = (_NAMES.get(key) or {}).get("display")
+    return got or short_name(ent.get("name"))
+
+NAME = {"en": {"a": _drawn("entity_a"), "b": _drawn("entity_b")},
+        "ar": {"a": _arval(scene["entity_a"], "name_ar", _drawn("entity_a")),
+               "b": _arval(scene["entity_b"], "name_ar", _drawn("entity_b"))}}
 SUB = {"en": (scene.get("subtitle") or "").strip(),
        "ar": _arval(scene, "subtitle_ar", (scene.get("subtitle") or "").strip())}
 ROWS = {"en": [r["label"] for r in rows],
