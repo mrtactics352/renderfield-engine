@@ -38,9 +38,12 @@ def _read_url(url, limit, timeout=60):
         raise ValueError("file over %d MB" % mb)
     return raw
 
+CUTOUT_DIAG = {}
+
 def fetch_cutouts(job, payload):
     """Download entity cutouts (transparent PNG). Never raises: a missing or bad photo
-    just means the engine keeps its built-in look for that side."""
+    just means the engine keeps its built-in look for that side. Records what happened
+    per side in CUTOUT_DIAG so the run can say "not sent" vs "sent and failed"."""
     import io, urllib.request
     from PIL import Image
     for key, name in (("entity_a", "cutout_a.png"), ("entity_b", "cutout_b.png")):
@@ -49,7 +52,10 @@ def fetch_cutouts(job, payload):
             os.remove(dest)
         url = (payload.get("scene", {}).get(key) or {}).get("cutout_url")
         if not url:
+            CUTOUT_DIAG[key] = {"cutout_url": "absent"}
             continue
+        host = url.split("/")[2] if url.startswith("data:") is False and "//" in url[:12] else "inline data: URI"
+        CUTOUT_DIAG[key] = {"cutout_url": "present", "host": host, "result": "failed"}
         try:
             raw = _read_url(url, 25 * 1024 * 1024, 30)
             im = Image.open(io.BytesIO(raw)).convert("RGBA")
@@ -73,9 +79,23 @@ def fetch_cutouts(job, payload):
             except Exception as e:
                 print("cutout cleanup skipped: %s" % e, flush=True)
             im.save(dest)
+            CUTOUT_DIAG[key].update(result="ok", size="%sx%s" % (im.width, im.height))
             print("cutout %s ok %sx%s" % (key, im.width, im.height), flush=True)
         except Exception as e:
+            CUTOUT_DIAG[key].update(result="failed", reason="%s: %s" % (type(e).__name__, str(e)[:160]))
             print("cutout %s skipped: %s: %s" % (key, type(e).__name__, str(e)[:120]), flush=True)
+
+def diagnostics():
+    """What the app actually sent, published next to the videos so a missing field can be
+    told apart from a field that arrived and failed, without reading the run log."""
+    scene = P.get("scene") or {}
+    return {
+        "payload_top_keys": sorted(P.keys()),
+        "scene_keys": {k: (sorted(v.keys()) if isinstance(v, dict) else type(v).__name__) for k, v in scene.items()},
+        "voiceover_keys": {k: (sorted({kk for line in v for kk in line}) if isinstance(v, list) else type(v).__name__)
+                           for k, v in (P.get("voiceover") or {}).items()},
+        "cutouts": CUTOUT_DIAG,
+    }
 
 if ONLY is None:
     fetch_cutouts(JOB, P)
@@ -96,6 +116,14 @@ if ONLY is None:
                 merged["error"] = r["error"]
         elif rc != 0 and not merged["error"]:
             merged["error"] = "layout %s subprocess failed (exit %s)" % (lay, rc)
+    merged["diagnostics"] = diagnostics()
+    try:   # published next to the videos, so the run carries its own diagnosis
+        odir = os.path.join(JOB, "outputs")
+        os.makedirs(odir, exist_ok=True)
+        with open(os.path.join(odir, "diagnostics.json"), "w") as f:
+            json.dump(merged["diagnostics"], f, indent=1)
+    except Exception as e:
+        print("diagnostics file skipped: %s" % e, flush=True)
     with open(os.path.join(JOB, "result.json"), "w") as f:
         json.dump(merged, f, indent=2)
     sys.exit(0 if merged["error"] is None else 1)
