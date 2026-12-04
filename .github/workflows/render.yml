@@ -28,6 +28,8 @@ jobs:
           cp -r bundle job/engine
       - name: Render
         id: render
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: python3 runner.py "$PWD/job" || { cat "$PWD/job/result.json"; exit 1; }
       - name: Publish outputs to a release
         if: always()
