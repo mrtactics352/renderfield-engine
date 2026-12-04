@@ -19,6 +19,25 @@ with open(os.path.join(JOB, "payload.json")) as f:
 
 ONLY = os.environ.get("RENDER_LAYOUT_ONLY")
 
+def _read_url(url, limit, timeout=60):
+    """Bytes from an http(s) URL or from a base64 data: URI (the app may inline small files)."""
+    mb = limit // (1024 * 1024)
+    if url.startswith("data:"):
+        head, _, payload = url.partition(",")
+        if ";base64" not in head:
+            raise ValueError("inline file must be base64-encoded")
+        import base64
+        raw = base64.b64decode(payload, validate=False)
+        if len(raw) > limit:
+            raise ValueError("inline file over %d MB" % mb)
+        return raw
+    req = urllib.request.Request(url, headers={"User-Agent": "renderfield-engine"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("file over %d MB" % mb)
+    return raw
+
 def fetch_cutouts(job, payload):
     """Download entity cutouts (transparent PNG). Never raises: a missing or bad photo
     just means the engine keeps its built-in look for that side."""
@@ -32,11 +51,7 @@ def fetch_cutouts(job, payload):
         if not url:
             continue
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "renderfield-engine"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                raw = r.read(25 * 1024 * 1024 + 1)
-            if len(raw) > 25 * 1024 * 1024:
-                raise ValueError("file over 25 MB")
+            raw = _read_url(url, 25 * 1024 * 1024, 30)
             im = Image.open(io.BytesIO(raw)).convert("RGBA")
             if im.getchannel("A").getbbox() is None:
                 raise ValueError("image is fully transparent")
@@ -157,18 +172,172 @@ def _install_cutouts():
 if any(v is not None for v in CUT.values()):
     _install_cutouts()
 
+# ---- Arabic-script text: Latin words inside an Arabic render ------------------
+# The Arabic font has no Latin letters and no percent sign, so Latin text in an
+# Arabic render used to come out as tofu boxes. Draw a mixed string run by run:
+# Arabic chunks keep the Arabic font (and its shaping), Latin and number chunks
+# use the Latin display font, laid out right to left for an Arabic paragraph.
+def _is_arabic_char(c):
+    o = ord(c)
+    return (0x0600 <= o <= 0x06FF or 0x0750 <= o <= 0x077F or 0x08A0 <= o <= 0x08FF
+            or 0xFB50 <= o <= 0xFDFF or 0xFE70 <= o <= 0xFEFF)
+
+_AR_SAFE = set("0123456789 ,-\u0640\u200c\u200d\u200e\u200f\u00a0")
+
+def _needs_latin(c):
+    return (not _is_arabic_char(c)) and c not in _AR_SAFE
+
+def _mixed_runs(s):
+    """Split into reading units: A = Arabic, L = Latin letters, N = digits/neutral.
+    Neutral characters stick to the run they follow so a number stays one unit."""
+    runs = []
+    for c in s:
+        if c in " \u00a0":          # spaces stand alone so a gap lands between words, not inside a run
+            if runs and runs[-1][1] == "S":
+                runs[-1] = (runs[-1][0] + c, "S")
+            else:
+                runs.append((c, "S"))
+            continue
+        k = "A" if _is_arabic_char(c) else ("N" if (c in _AR_SAFE or c in ".%:/()+-\u2013\u2014") else "L")
+        if k == "N" and runs and runs[-1][1] != "S":
+            runs[-1] = (runs[-1][0] + c, runs[-1][1])
+        elif runs and runs[-1][1] == k:
+            runs[-1] = (runs[-1][0] + c, k)
+        else:
+            runs.append((c, k))
+    return runs
+
+def _font_chunks(text):
+    out = []
+    for c in text:
+        k = "lat" if _needs_latin(c) else "ar"
+        if out and out[-1][1] == k:
+            out[-1] = (out[-1][0] + c, k)
+        else:
+            out.append((c, k))
+    return out
+
+def _draw_mixed(img, xy, s, size, fill, stroke, anchor, weight, sf, rot):
+    from PIL import Image, ImageDraw
+    far = lib.font("ar", size, weight)
+    flat = lib.font("en", size, weight)
+    fnt = {"ar": far, "lat": flat}
+    lang_kw = {"ar": "ar", "lat": None}
+    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+
+    def tw(t, k):
+        return probe.textlength(t, font=fnt[k], language=lang_kw[k])
+
+    def tb(t, k):
+        return probe.textbbox((0, 0), t, font=fnt[k], anchor="ls", stroke_width=stroke, language=lang_kw[k])
+
+    runs = []
+    for text, kind in _mixed_runs(s):
+        chunks = _font_chunks(text)
+        boxes = [tb(t, k) for t, k in chunks]
+        runs.append((chunks, kind, sum(tw(t, k) for t, k in chunks),
+                     min(b[1] for b in boxes), max(b[3] for b in boxes)))
+    total = sum(r[2] for r in runs)
+    top = min(r[3] for r in runs)
+    bot = max(r[4] for r in runs)
+    h = anchor[0] if anchor else "m"
+    v = anchor[1] if anchor and len(anchor) > 1 else "m"
+    base = xy[1] - (top + bot) / 2.0 if v == "m" else (xy[1] - top if v == "a" else (xy[1] - bot if v == "d" else xy[1]))
+    x0 = xy[0] if h == "l" else (xy[0] - total if h == "r" else xy[0] - total / 2.0)
+
+    placed = []          # (text, font key, left x)
+    if any(_is_arabic_char(c) for c in s):      # Arabic paragraph: units run right to left
+        cur = x0 + total
+        for chunks, kind, w, _t, _b in runs:
+            left = cur - w
+            cur -= w
+            px = left
+            for t, k in (list(reversed(chunks)) if kind == "A" else chunks):
+                placed.append((t, k, px))
+                px += tw(t, k)
+    else:
+        px = x0
+        for chunks, kind, w, _t, _b in runs:
+            for t, k in chunks:
+                placed.append((t, k, px))
+                px += tw(t, k)
+
+    if rot:
+        pad = int(size)
+        lay = Image.new("RGBA", (int(total) + 2 * pad, int(bot - top) + 2 * pad), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        for t, k, px in placed:
+            dl.text((px - x0 + pad, -top + pad), t, font=fnt[k], fill=fill, anchor="ls",
+                    stroke_width=stroke, stroke_fill=sf, language=lang_kw[k])
+        lay = lay.rotate(rot, expand=True, resample=Image.BICUBIC)
+        img.alpha_composite(lay, (int(xy[0] - lay.width / 2), int(xy[1] - lay.height / 2)))
+        return
+    d = ImageDraw.Draw(img)
+    for t, k, px in placed:
+        d.text((px, base), t, font=fnt[k], fill=fill, anchor="ls",
+               stroke_width=stroke, stroke_fill=sf, language=lang_kw[k])
+
+def _install_mixed_text():
+    orig = lib.text
+
+    def text2(img, xy, s, lang, size, fill, stroke=0, anchor="mm", weight="ExtraBold", sf=None, rot=0):
+        sf = lib.INK if sf is None else sf
+        kw = dict(stroke=stroke, anchor=anchor, weight=weight, sf=sf, rot=rot)
+        if lang != "ar" or not isinstance(s, str) or not s.strip():
+            return orig(img, xy, s, lang, size, fill, **kw)
+        if not any(_needs_latin(c) for c in s):      # Arabic and digits only: unchanged
+            return orig(img, xy, s, lang, size, fill, **kw)
+        if not any(_is_arabic_char(c) for c in s):   # no Arabic at all: draw it as Latin
+            return orig(img, xy, s, "en", size, fill, **kw)
+        try:
+            return _draw_mixed(img, xy, s, size, fill, stroke, anchor, weight, sf, rot)
+        except Exception as e:
+            print("mixed text fallback:", e, flush=True)
+            return orig(img, xy, s, lang, size, fill, **kw)
+
+    for m in [x for x in (lib, pages, video4, video6, video6p) if x is not None]:
+        if hasattr(m, "text"):
+            m.text = text2
+_install_mixed_text()
+
 # ---- apply data overrides ---------------------------------------------------
 scene = P["scene"]
 rows = P["stats_rows"]           # contract order: a is entity_a, b is entity_b
 axes = P["radar"]["axes"]
 
+def _arval(obj, key, fallback):
+    """Optional Arabic-script value; falls back to the Latin one when absent or blank."""
+    v = (obj or {}).get(key)
+    return v.strip() if isinstance(v, str) and v.strip() else fallback
+
+NAME = {"en": {"a": scene["entity_a"]["name"], "b": scene["entity_b"]["name"]},
+        "ar": {"a": _arval(scene["entity_a"], "name_ar", scene["entity_a"]["name"]),
+               "b": _arval(scene["entity_b"], "name_ar", scene["entity_b"]["name"])}}
+SUB = {"en": (scene.get("subtitle") or "").strip(),
+       "ar": _arval(scene, "subtitle_ar", (scene.get("subtitle") or "").strip())}
+ROWS = {"en": [r["label"] for r in rows],
+        "ar": [_arval(r, "label_ar", r["label"]) for r in rows]}
+AXL = {"en": [ax["label"] for ax in axes],
+       "ar": [_arval(ax, "label_ar", ax["label"]) for ax in axes]}
+
+# what the app actually sent, so a missing Arabic label set can be reported back
+AR_SENT = {
+    "entity_a.name_ar": bool(_arval(scene["entity_a"], "name_ar", "")),
+    "entity_b.name_ar": bool(_arval(scene["entity_b"], "name_ar", "")),
+    "subtitle_ar": bool(_arval(scene, "subtitle_ar", "")),
+    "stats_rows[].label_ar": any(_arval(r, "label_ar", "") for r in rows),
+    "radar.axes[].label_ar": any(_arval(ax, "label_ar", "") for ax in axes),
+}
+AR_ANY = any(AR_SENT.values())
+AR_MISSING = [k for k, v in AR_SENT.items() if not v]
+
 for lang in ("en", "ar"):
     t = pages.T[lang]
-    t["pedri"] = scene["entity_a"]["name"]   # engine's internal left player slot
-    t["bel"]   = scene["entity_b"]["name"]
-    if scene.get("subtitle"):
-        t["sub"] = scene["subtitle"]
-    t["rows"] = [r["label"] for r in rows]
+    t["pedri"] = NAME[lang]["a"]        # engine's internal left player slot
+    t["bel"]   = NAME[lang]["b"]
+    if SUB[lang]:
+        t["sub"] = SUB[lang]
+    t["rows"] = ROWS[lang]
 # DATA/RAD were star-imported into video4/video6/video6p at import time, so a plain
 # pages.DATA = ... would leave the rendering modules pointing at the old list.
 # Assign on every module that holds a binding.
@@ -181,7 +350,7 @@ for m in [x for x in (pages, video4, video6, video6p) if x is not None]:
         m.RAD = RAD
     if hasattr(m, "AX"):
         for lang in ("en", "ar"):
-            m.AX[lang] = [ax["label"] for ax in axes]
+            m.AX[lang] = AXL[lang]
 # TODO: per-language axis labels - the contract supplies one label set,
 # applied to both EN and AR for now (patched onto every module above).
 
@@ -213,6 +382,13 @@ def vwarn(msg):
     print("VOICE:", msg, flush=True)
     if msg not in WARN:
         WARN.append(msg)
+
+# ---- Arabic-script coverage: tell the app when an Arabic render had no Arabic text
+if "ar" in P["output"]["languages"]:
+    if not AR_ANY:
+        vwarn("ar render: no Arabic-script text supplied (name_ar, subtitle_ar, label_ar); the Arabic render used the Latin names and labels")
+    elif AR_MISSING:
+        vwarn("ar render: Arabic-script fields not supplied (%s); those fell back to the Latin text" % ", ".join(AR_MISSING))
 
 def _ff(args):
     return subprocess.run(["ffmpeg", "-y", "-v", "error"] + args, check=True, capture_output=True, text=True)
@@ -402,11 +578,7 @@ def build_uploaded(lang, urls, starts, ends, cdir):
         slot = ends[i] - starts[i]
         src = os.path.join(cdir, "up%d.bin" % (i + 1))
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "renderfield-engine"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                raw = r.read(30 * 1024 * 1024 + 1)
-            if len(raw) > 30 * 1024 * 1024:
-                raise ValueError("file over 30 MB")
+            raw = _read_url(url, 30 * 1024 * 1024, 60)
             open(src, "wb").write(raw)
             rawwav = os.path.join(cdir, "r%d.wav" % (i + 1)); dst = os.path.join(cdir, "c%d.wav" % (i + 1))
             _trim_to_wav(src, rawwav)
