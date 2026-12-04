@@ -78,8 +78,10 @@ def stat_totals(entries, league=140):
         t["shots"] += n(s.get("shots") or {}, "total")
         p = s.get("passes") or {}
         t["key_passes"] += n(p, "key"); t["passes_total"] += n(p, "total")
+        # API-Football "accuracy" is the average accurate passes per appearance (Pedri 2024: 63 with
+        # 2574 passes in 36 apps = 88%), so accurate passes in total = accuracy * appearances.
         try:
-            t["passes_acc"] += float(p.get("accuracy") or 0)
+            t["passes_acc"] += float(p.get("accuracy") or 0) * n(g, "appearences")
         except Exception:
             pass
         t["dribbles"] += n(s.get("dribbles") or {}, "success")
