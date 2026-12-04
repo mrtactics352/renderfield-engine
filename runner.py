@@ -272,6 +272,23 @@ def _apif_id_for(key, af, diag):
             diag.setdefault("fallbacks", []).append("TheSportsDB id lookup failed: %s" % str(e)[:80])
     return None
 
+_POS_EN = {"Defender": "defenders", "Midfielder": "midfielders", "Attacker": "forwards", "Goalkeeper": "goalkeepers"}
+_POS_AR = {"Defender": "المدافعين", "Midfielder": "وسط الملعب", "Attacker": "المهاجمين", "Goalkeeper": "حراس المرمى"}
+
+def _auto_radar_note():
+    """Radar legend text from the matched players' percentile basis (en, ar)."""
+    ents = [d for d in (STATS_DIAG.get("entities") or {}).values() if d.get("percentile_basis")]
+    if not ents:
+        return None
+    yr = "%d/%02d" % (STATS_SEASON, (STATS_SEASON + 1) % 100)
+    if any(d["percentile_basis"].startswith("league-wide") for d in ents):
+        return {"en": "vs La Liga players %s" % yr, "ar": "مقارنة بلاعبي الدوري الإسباني %s" % yr}
+    poss = {_pos(d.get("position")) for d in ents}
+    if len(poss) == 1 and list(poss)[0] in _POS_EN:
+        p = list(poss)[0]
+        return {"en": "vs La Liga %s %s" % (_POS_EN[p], yr), "ar": "مقارنة بـ%s في الدوري الإسباني %s" % (_POS_AR[p], yr)}
+    return {"en": "vs La Liga players by position %s" % yr, "ar": "مقارنة بلاعبي الدوري الإسباني حسب المركز %s" % yr}
+
 def resolve_stats():
     """Parent process only. Fills payload stat rows / radar axes that the app left empty, using the
     prebuilt pool for percentiles and 2 API-Football requests per player. Manual values win."""
@@ -401,6 +418,7 @@ def resolve_stats():
     P.setdefault("radar", {})["axes"] = new_axes
     P["_auto_stats"] = True
     P["_rowmx"] = rowmx
+    P["_radar_note_auto"] = _auto_radar_note()
     STATS_DIAG["null_or_flagged"] = nulls
     with open(os.path.join(JOB, "payload.json"), "w") as f:
         json.dump(P, f, ensure_ascii=False)
@@ -578,6 +596,38 @@ def _patch_stats_display():
             print("stats display: patch missed in %s" % fn, flush=True)
 
 _patch_stats_display()
+
+# ---- radar text: no "SAMPLE DATA" line; legend note comes from data or scene.radar_note ----
+def _patch_radar_text():
+    import re as _re
+    note = (P.get("scene") or {}).get("radar_note")
+    if isinstance(note, str) and note.strip():
+        nt = {"en": note.strip(), "ar": note.strip()}
+    elif isinstance(note, dict):
+        nt = {"en": str(note.get("en") or note.get("ar") or ""), "ar": str(note.get("ar") or note.get("en") or "")}
+    elif P.get("_auto_stats") and P.get("_radar_note_auto"):
+        nt = P["_radar_note_auto"]
+    else:
+        nt = {"en": "", "ar": ""}
+    src = open("lib.py").read()
+    if "RADNOTE" not in src:
+        open("lib.py", "w").write(src + "\nRADNOTE=%s\n" % json.dumps(nt))
+    for fn in ("video4.py", "video6p.py"):
+        t = open(fn).read()
+        lines = t.split("\n")
+        for i, ln in enumerate(lines):
+            if "SAMPLE DATA - ESTIMATED" in ln:
+                lines[i] = _re.match(r"\s*", ln).group(0) + "pass"
+            elif "'vs midfielders'" in ln:
+                lines[i] = _re.sub(r"^(\s*)text\(", r"\1if RADNOTE.get(lang): text(", ln).replace("'vs midfielders' if lang=='en' else 'مقارنة بلاعبي الوسط'", "RADNOTE.get(lang,'')")
+        t2 = "\n".join(lines)
+        if fn == "video4.py":
+            t2 = t2.replace("(q[0]+150,q[1]-10)", "(W-300,300)").replace("(q[0]+150,q[1]+52)", "(W-300,362)")
+        if t2 != t:
+            open(fn, "w").write(t2)
+    print("radar note: %r" % nt, flush=True)
+
+_patch_radar_text()
 
 import lib
 if ONLY == "9x16":
@@ -834,9 +884,9 @@ if P.get("_auto_stats"):
 
 # sample-data label: engine always prints it on data pages; to suppress it we
 # blank the strings (kept simple and honest - the label is part of the layout)
-if not scene.get("sample_data_label", True):
-    pages.T["en"]["sm"] = ""
-    pages.T["ar"]["sm"] = ""
+# never print any "SAMPLE DATA" text, whatever the payload says
+pages.T["en"]["sm"] = ""
+pages.T["ar"]["sm"] = ""
 
 
 # ---- voice-over: text-to-speech (en) or uploaded clips (any language) ----------
