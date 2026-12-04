@@ -623,6 +623,7 @@ def _patch_radar_text():
         t2 = "\n".join(lines)
         if fn == "video4.py":
             t2 = t2.replace("(q[0]+150,q[1]-10)", "(W-300,300)").replace("(q[0]+150,q[1]+52)", "(W-300,362)")
+            t2 = t2.replace("if lt>2.0 and lt<6.3:", "if False:")  # count-up callout removed
         if t2 != t:
             open(fn, "w").write(t2)
     print("radar note: %r" % nt, flush=True)
