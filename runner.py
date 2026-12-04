@@ -11,7 +11,7 @@ Why a subprocess: a render takes minutes and uses Pillow/numpy/ffmpeg heavily;
 isolating it keeps the API process small and lets the worker enforce one render
 at a time with a plain process handle.
 """
-import json, math, os, re, shutil, subprocess, sys, time, urllib.request
+import json, math, os, re, shutil, subprocess, sys, time, urllib.parse, urllib.request
 
 JOB = sys.argv[1]
 with open(os.path.join(JOB, "payload.json")) as f:
@@ -39,51 +39,130 @@ def _read_url(url, limit, timeout=60):
     return raw
 
 CUTOUT_DIAG = {}
+SPORTSDB = "https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=%s"
+PLAYER_LOOKUP = {}          # per-run cache: normalised name -> lookup result
+
+
+def _player_name_variants(name):
+    """TheSportsDB free tier matches loosely; try the name as given, underscored, then title case."""
+    n = " ".join((name or "").split())
+    if not n:
+        return []
+    out = [n]
+    if " " in n:
+        out.append(n.replace(" ", "_"))
+    tc = n.title()
+    if tc not in out:
+        out.append(tc)
+    return out
+
+
+def lookup_player(name):
+    """Search TheSportsDB for a player by name. Never raises; one request per name per run."""
+    key = " ".join((name or "").split()).lower()
+    if key in PLAYER_LOOKUP:
+        return PLAYER_LOOKUP[key]
+    info = {"name": name, "tried": [], "result": "not found"}
+    for v in _player_name_variants(name):
+        info["tried"].append(v)
+        try:
+            raw = _read_url(SPORTSDB % urllib.parse.quote(v), 2 * 1024 * 1024, 20)
+        except Exception as e:
+            msg = "%s: %s" % (type(e).__name__, str(e)[:120])
+            info["result"] = "rate limited (429)" if "429" in msg else "lookup failed"
+            info["reason"] = msg
+            print("cutout lookup %r: %s: %s" % (name, info["result"], msg), flush=True)
+            if "429" in msg:
+                break
+            continue
+        try:
+            players = (json.loads(raw.decode("utf-8", "replace")) or {}).get("player") or []
+        except Exception as e:
+            info.update(result="lookup failed", reason="unreadable answer: %s" % str(e)[:80])
+            continue
+        if players:
+            p = players[0] or {}
+            cut, ren = (p.get("strCutout") or "").strip(), (p.get("strRender") or "").strip()
+            info.update(result="matched", matched=p.get("strPlayer"), id=p.get("idPlayer"),
+                        team=p.get("strTeam"), image="strCutout" if cut else ("strRender" if ren else "none"),
+                        image_url=cut or ren)
+            break
+    PLAYER_LOOKUP[key] = info
+    return info
+
+
+def _save_cutout(url, dest):
+    """Fetch one cutout/render image and run the shared cleanup. Returns (width, height)."""
+    import io
+    from PIL import Image
+    raw = _read_url(url, 25 * 1024 * 1024, 30)
+    im = Image.open(io.BytesIO(raw)).convert("RGBA")
+    if im.getchannel("A").getbbox() is None:
+        raise ValueError("image is fully transparent")
+    if max(im.size) > 2000:
+        k = 2000.0 / max(im.size)
+        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+    try:   # strip background haze: keep the main solid blob, fill holes, soften the edge
+        import numpy as np
+        from scipy import ndimage
+        from PIL import ImageFilter
+        m = np.asarray(im.getchannel("A")) > 128
+        m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=3))
+        lab, n = ndimage.label(m)
+        if n > 1:
+            sizes = ndimage.sum(m, lab, range(1, n + 1))
+            m = lab == (1 + int(np.argmax(sizes)))
+        if m.sum() > 0.02 * m.size:
+            im.putalpha(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.3)))
+    except Exception as e:
+        print("cutout cleanup skipped: %s" % e, flush=True)
+    im.save(dest)
+    return im.width, im.height
+
+
+def _host_of(url):
+    if not url:
+        return None
+    if url.startswith("data:"):
+        return "inline data: URI"
+    return url.split("/")[2] if "//" in url[:12] else "unknown host"
+
 
 def fetch_cutouts(job, payload):
-    """Download entity cutouts (transparent PNG). Never raises: a missing or bad photo
-    just means the engine keeps its built-in look for that side. Records what happened
-    per side in CUTOUT_DIAG so the run can say "not sent" vs "sent and failed"."""
-    import io, urllib.request
-    from PIL import Image
+    """Give each side a photo: the app's cutout_url if it sent one, otherwise a player
+    looked up by name on TheSportsDB. Never raises: a missing or bad photo just means the
+    engine keeps its built-in look for that side. Records what happened per side in
+    CUTOUT_DIAG so a run can say "not sent" vs "sent and failed" vs "not found"."""
     for key, name in (("entity_a", "cutout_a.png"), ("entity_b", "cutout_b.png")):
         dest = os.path.join(job, name)
         if os.path.exists(dest):
             os.remove(dest)
-        url = (payload.get("scene", {}).get(key) or {}).get("cutout_url")
-        if not url:
-            CUTOUT_DIAG[key] = {"cutout_url": "absent"}
-            continue
-        host = url.split("/")[2] if url.startswith("data:") is False and "//" in url[:12] else "inline data: URI"
-        CUTOUT_DIAG[key] = {"cutout_url": "present", "host": host, "result": "failed"}
-        try:
-            raw = _read_url(url, 25 * 1024 * 1024, 30)
-            im = Image.open(io.BytesIO(raw)).convert("RGBA")
-            if im.getchannel("A").getbbox() is None:
-                raise ValueError("image is fully transparent")
-            if max(im.size) > 2000:
-                k = 2000.0 / max(im.size)
-                im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
-            try:   # strip background haze: keep the main solid blob, fill holes, soften the edge
-                import numpy as np
-                from scipy import ndimage
-                from PIL import ImageFilter
-                m = np.asarray(im.getchannel("A")) > 128
-                m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=3))
-                lab, n = ndimage.label(m)
-                if n > 1:
-                    sizes = ndimage.sum(m, lab, range(1, n + 1))
-                    m = lab == (1 + int(np.argmax(sizes)))
-                if m.sum() > 0.02 * m.size:
-                    im.putalpha(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.3)))
+        ent = (payload.get("scene") or {}).get(key) or {}
+        url = (ent.get("cutout_url") or "").strip()
+        if url:                                   # an explicit upload always wins
+            CUTOUT_DIAG[key] = {"source": "upload", "cutout_url": "present", "host": _host_of(url), "result": "failed"}
+            try:
+                w, h = _save_cutout(url, dest)
+                CUTOUT_DIAG[key].update(result="ok", size="%sx%s" % (w, h))
+                print("cutout %s ok %sx%s" % (key, w, h), flush=True)
             except Exception as e:
-                print("cutout cleanup skipped: %s" % e, flush=True)
-            im.save(dest)
-            CUTOUT_DIAG[key].update(result="ok", size="%sx%s" % (im.width, im.height))
-            print("cutout %s ok %sx%s" % (key, im.width, im.height), flush=True)
+                CUTOUT_DIAG[key].update(result="failed", reason="%s: %s" % (type(e).__name__, str(e)[:160]))
+                print("cutout %s skipped: %s: %s" % (key, type(e).__name__, str(e)[:120]), flush=True)
+            continue
+        info = lookup_player(ent.get("name"))     # no upload: look the player up by name
+        CUTOUT_DIAG[key] = {"source": "lookup", "cutout_url": "absent", "lookup": dict(info)}
+        if info.get("result") != "matched" or not info.get("image_url"):
+            print("cutout %s lookup %s for %r; built-in look kept" % (key, info.get("result"), info.get("name")), flush=True)
+            continue
+        CUTOUT_DIAG[key]["host"] = _host_of(info["image_url"])
+        try:
+            w, h = _save_cutout(info["image_url"], dest)
+            CUTOUT_DIAG[key].update(result="ok", size="%sx%s" % (w, h))
+            print("cutout %s lookup ok %sx%s %s (%s) via %s" % (key, w, h, info.get("matched"), info.get("id"), info.get("image")), flush=True)
         except Exception as e:
             CUTOUT_DIAG[key].update(result="failed", reason="%s: %s" % (type(e).__name__, str(e)[:160]))
-            print("cutout %s skipped: %s: %s" % (key, type(e).__name__, str(e)[:120]), flush=True)
+            print("cutout %s lookup image skipped: %s: %s" % (key, type(e).__name__, str(e)[:120]), flush=True)
+
 
 def diagnostics():
     """What the app actually sent, published next to the videos so a missing field can be
