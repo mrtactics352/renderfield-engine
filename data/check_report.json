@@ -1,0 +1,226 @@
+{
+ "season": 2024,
+ "league": 140,
+ "a_tsdb": {
+  "name": "Pedri",
+  "idAPIfootball": "133609"
+ },
+ "a_errors": null,
+ "a_api": {
+  "id": 133609,
+  "name": "Pedri",
+  "firstname": "Pedro",
+  "lastname": "González López",
+  "birth": "2002-11-25",
+  "nationality": "Spain",
+  "la_liga_totals": {
+   "minutes": 2808,
+   "apps": 36,
+   "goals": 4,
+   "assists": 5,
+   "shots": 17,
+   "key_passes": 67,
+   "dribbles": 37,
+   "tackles": 57,
+   "interceptions": 26,
+   "duels_won": 151,
+   "duels_total": 266,
+   "passes_total": 2574,
+   "passes_acc": 63.0,
+   "pos": "Midfielder",
+   "team": "Barcelona"
+  },
+  "teams_leagues": [
+   [
+    "Barcelona",
+    "La Liga",
+    2808
+   ],
+   [
+    "Barcelona",
+    "Copa del Rey",
+    279
+   ],
+   [
+    "Barcelona",
+    "Super Cup",
+    180
+   ],
+   [
+    "Barcelona",
+    "UEFA Champions League",
+    1117
+   ],
+   [
+    "Spain",
+    "Friendlies",
+    123
+   ],
+   [
+    "Spain",
+    "Euro Championship",
+    190
+   ],
+   [
+    "Spain",
+    "UEFA Nations League",
+    459
+   ],
+   [
+    "Spain",
+    "World Cup - Qualification Europe",
+    301
+   ]
+  ]
+ },
+ "a_raw_passes_block": [
+  {
+   "total": 2574,
+   "key": 67,
+   "accuracy": 63
+  }
+ ],
+ "teams": {
+  "count": 20,
+  "list": [
+   [
+    529,
+    "Barcelona"
+   ],
+   [
+    530,
+    "Atletico Madrid"
+   ],
+   [
+    531,
+    "Athletic Club"
+   ],
+   [
+    532,
+    "Valencia"
+   ],
+   [
+    533,
+    "Villarreal"
+   ],
+   [
+    534,
+    "Las Palmas"
+   ],
+   [
+    536,
+    "Sevilla"
+   ],
+   [
+    537,
+    "Leganes"
+   ],
+   [
+    538,
+    "Celta Vigo"
+   ],
+   [
+    540,
+    "Espanyol"
+   ],
+   [
+    541,
+    "Real Madrid"
+   ],
+   [
+    542,
+    "Alaves"
+   ],
+   [
+    543,
+    "Real Betis"
+   ],
+   [
+    546,
+    "Getafe"
+   ],
+   [
+    547,
+    "Girona"
+   ],
+   [
+    548,
+    "Real Sociedad"
+   ],
+   [
+    720,
+    "Valladolid"
+   ],
+   [
+    727,
+    "Osasuna"
+   ],
+   [
+    728,
+    "Rayo Vallecano"
+   ],
+   [
+    798,
+    "Mallorca"
+   ]
+  ]
+ },
+ "b": {
+  "team_id": 529,
+  "paging": {
+   "current": 1,
+   "total": 3
+  },
+  "players_on_page1": 20,
+  "errors": null
+ },
+ "requests": 3,
+ "log": [
+  {
+   "path": "/players",
+   "params": {
+    "id": "133609",
+    "season": 2024
+   },
+   "http": 200,
+   "remaining_day": "99",
+   "remaining_min": "9",
+   "results": 1,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/teams",
+   "params": {
+    "league": 140,
+    "season": 2024
+   },
+   "http": 200,
+   "remaining_day": "98",
+   "remaining_min": "8",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 1
+   }
+  },
+  {
+   "path": "/players",
+   "params": {
+    "team": 529,
+    "season": 2024,
+    "page": 1
+   },
+   "http": 200,
+   "remaining_day": "99",
+   "remaining_min": "9",
+   "results": 20,
+   "paging": {
+    "current": 1,
+    "total": 3
+   }
+  }
+ ]
+}
