@@ -207,7 +207,199 @@ def diagnostics():
                            for k, v in (P.get("voiceover") or {}).items()},
         "cutouts": CUTOUT_DIAG,
         "names": globals().get("NAMES") or {},
+        "stats": globals().get("STATS_DIAG") or {},
     }
+
+# ---- automatic stats: API-Football season totals -> 8 stat rows + 8 radar axes -------------
+STATS_DIAG = {}
+STATS_SEASON, STATS_LEAGUE = 2024, 140
+STAT_METRICS = [  # key, label, fixed bar maximum
+    ("goals90", "Goals/90", 1.0), ("assists90", "Assists/90", 0.6), ("shots90", "Shots/90", 4.0),
+    ("key90", "Key passes/90", 3.0), ("drib90", "Dribbles won/90", 4.0), ("ti90", "Tackles+Int/90", 5.0),
+    ("duel", "Duel win %", 100.0), ("pass", "Pass acc %", 100.0)]
+
+def _metrics_of(r):
+    """r: dict with minutes, goals, assists, shots, key_passes, dribbles, tackles, interceptions,
+    duels_won, duels_total, passes_total, passes_acc (accurate passes). Missing -> None."""
+    m = float(r.get("minutes") or 0)
+    if m <= 0:
+        return {k: None for k, _, _ in STAT_METRICS}
+    f = lambda k: float(r.get(k) or 0)
+    out = {"goals90": f("goals") * 90 / m, "assists90": f("assists") * 90 / m, "shots90": f("shots") * 90 / m,
+           "key90": f("key_passes") * 90 / m, "drib90": f("dribbles") * 90 / m,
+           "ti90": (f("tackles") + f("interceptions")) * 90 / m}
+    out["duel"] = f("duels_won") * 100 / f("duels_total") if f("duels_total") > 0 else None
+    out["pass"] = min(100.0, f("passes_acc") * 100 / f("passes_total")) if f("passes_total") > 0 else None
+    return out
+
+def _load_pool():
+    import csv
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pool_%d_%d.csv" % (STATS_LEAGUE, STATS_SEASON))
+    pool = []
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                r["minutes"] = float(r["minutes"])
+            except Exception:
+                continue
+            pool.append(r)
+    return pool
+
+def _percentile(x, values):
+    vals = [v for v in values if v is not None]
+    if not vals:
+        return None
+    less = sum(1 for v in vals if v < x)
+    eq = sum(1 for v in vals if v == x)
+    return (less + 0.5 * eq) * 100.0 / len(vals)
+
+def _apif_id_for(key, af, diag):
+    """API-Football id: from the TheSportsDB record, else /players/profiles by surname."""
+    lk = (CUTOUT_DIAG.get(key) or {}).get("lookup") or {}
+    tsdb_id = lk.get("id") if lk.get("result") == "matched" else None
+    if tsdb_id:
+        try:
+            raw = _read_url("https://www.thesportsdb.com/api/v1/json/123/lookupplayer.php?id=%s" % tsdb_id, 2 * 1024 * 1024, 20)
+            pl = ((json.loads(raw.decode("utf-8", "replace")) or {}).get("players") or [{}])[0] or {}
+            if pl.get("idAPIfootball"):
+                diag["id_source"] = "TheSportsDB record %s (%s)" % (tsdb_id, pl.get("strPlayer"))
+                return int(pl["idAPIfootball"])
+        except Exception as e:
+            diag.setdefault("fallbacks", []).append("TheSportsDB id lookup failed: %s" % str(e)[:80])
+    return None
+
+def resolve_stats():
+    """Parent process only. Fills payload stat rows / radar axes that the app left empty, using the
+    prebuilt pool for percentiles and 2 API-Football requests per player. Manual values win."""
+    scene = P.get("scene") or {}
+    if scene.get("auto_stats") is False:
+        STATS_DIAG.update(source="off (scene.auto_stats=false)")
+        return
+    rows_in = P.get("stats_rows") or []
+    axes_in = (P.get("radar") or {}).get("axes") or []
+    def _manual(lst, i, side):
+        try:
+            v = lst[i].get(side)
+            return float(v) if v is not None and not isinstance(v, bool) else None
+        except Exception:
+            return None
+    need = any(_manual(rows_in, i, s) is None for i in range(8) for s in "ab") or \
+           any(_manual(axes_in, i, s) is None for i in range(8) for s in "ab")
+    if not need:
+        STATS_DIAG.update(source="manual (payload supplied every value)")
+        return
+    STATS_DIAG.update(source="API-Football v3 (v3.football.api-sports.io)", season=STATS_SEASON, league=STATS_LEAGUE, entities={})
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
+        import apifootball as af
+        pool = _load_pool()
+    except Exception as e:
+        STATS_DIAG["error"] = "stats unavailable: %s: %s" % (type(e).__name__, str(e)[:120])
+        print("stats:", STATS_DIAG["error"], flush=True)
+        return
+    base = [p for p in pool if p["minutes"] >= 450]
+    STATS_DIAG["pool_size"] = len(pool)
+    STATS_DIAG["pool_450plus"] = len(base)
+    pool_ids = {str(p["id"]): p for p in pool}
+    pool_metrics = [(p, _metrics_of(p)) for p in base]
+    got = {}
+    for key in ("entity_a", "entity_b"):
+        ent = scene.get(key) or {}
+        diag = {"typed": ent.get("name")}
+        STATS_DIAG["entities"][key] = diag
+        try:
+            aid = _apif_id_for(key, af, diag)
+            if not aid:
+                surname = short_name((NAMES.get(key) or {}).get("display") or ent.get("name") or "").title()
+                last = surname.split()[-1] if surname.split() else ""
+                diag.setdefault("fallbacks", []).append("no idAPIfootball on the TheSportsDB record; searched profiles for %r" % last)
+                d = af.get("/players/profiles", search=last) if len(last) >= 3 else {}
+                cands = [(pool_ids[str(e["player"]["id"])], e["player"]["id"]) for e in (d.get("response") or [])
+                         if str(e["player"]["id"]) in pool_ids]
+                if cands:
+                    best = max(cands, key=lambda c: c[0]["minutes"])
+                    aid = int(best[1])
+                    diag["id_source"] = "profiles search %r, most La Liga minutes in the pool (%s)" % (last, best[0]["name"])
+                else:
+                    diag.setdefault("fallbacks", []).append("profiles search found nobody in the La Liga pool")
+            diag["apif_id"] = aid
+            if not aid:
+                continue
+            d = af.get("/players", id=aid, season=STATS_SEASON)
+            resp = d.get("response") or []
+            if not resp:
+                diag.setdefault("fallbacks", []).append("no season %d data for id %s: %s" % (STATS_SEASON, aid, json.dumps(d.get("errors"))[:120]))
+                continue
+            tot = af.stat_totals(resp[0].get("statistics"), STATS_LEAGUE)
+            if not tot or not tot["minutes"]:
+                diag.setdefault("fallbacks", []).append("player has no La Liga %d minutes" % STATS_SEASON)
+                continue
+            diag.update(api_name=resp[0]["player"].get("name"), team=tot["team"], minutes=tot["minutes"], position=tot["pos"])
+            met = _metrics_of(tot)
+            bucket = [(p, m) for p, m in pool_metrics if p.get("pos") == tot["pos"]]
+            basis = "position (%s, %d players)" % (tot["pos"], len(bucket))
+            if len(bucket) < 40:
+                bucket = pool_metrics
+                basis = "league-wide (%s bucket has %d players with 450+ min, under 40)" % (tot["pos"], sum(1 for p, _ in pool_metrics if p.get("pos") == tot["pos"]))
+                diag.setdefault("fallbacks", []).append("percentiles " + basis)
+            diag["percentile_basis"] = basis
+            diag["metrics"] = {k: (None if v is None else round(v, 3)) for k, v in met.items()}
+            pct = {}
+            for k, _, _ in STAT_METRICS:
+                pct[k] = None if met[k] is None else _percentile(met[k], [m[k] for _, m in bucket])
+            diag["percentiles"] = {k: (None if v is None else round(v, 1)) for k, v in pct.items()}
+            if tot["minutes"] < 450:
+                diag.setdefault("fallbacks", []).append("only %d minutes: percentiles are against players with 450+" % tot["minutes"])
+            got[key] = (met, pct)
+        except af.Stop as e:
+            diag.setdefault("fallbacks", []).append("API stopped: %s" % e)
+            print("stats: stopped:", e, flush=True)
+            STATS_DIAG["stopped"] = str(e)
+            break
+        except Exception as e:
+            diag.setdefault("fallbacks", []).append("%s: %s" % (type(e).__name__, str(e)[:120]))
+    STATS_DIAG["api_requests"] = af.COUNT[0]
+    # build rows + axes: manual values win, auto fills the rest, null -> dash / axis 50
+    new_rows, new_axes, nulls, rowmx = [], [], [], []
+    for i, (k, label, fixed) in enumerate(STAT_METRICS):
+        old_r = rows_in[i] if i < len(rows_in) else {}
+        old_x = axes_in[i] if i < len(axes_in) else {}
+        r = dict(old_r); x = dict(old_x)
+        r["label"] = (old_r.get("label") or label); x["label"] = (old_x.get("label") or label)
+        r["higher_wins"] = True; r["counts_in_tally"] = True
+        vals = []
+        for side, key in (("a", "entity_a"), ("b", "entity_b")):
+            mv = _manual(rows_in, i, side)
+            if mv is not None:
+                r[side] = mv
+            else:
+                v = got.get(key, (None, None))[0]
+                v = None if v is None else v[k]
+                if v is None:
+                    r[side] = -0.001; nulls.append("%s %s: row shows a dash" % (key, label))
+                else:
+                    r[side] = round(v, 2)
+            ax = _manual(axes_in, i, side)
+            if ax is not None:
+                x[side] = int(ax)
+            else:
+                p = got.get(key, (None, None))[1]
+                p = None if p is None else p[k]
+                if p is None:
+                    x[side] = 50; nulls.append("%s %s: axis set to 50" % (key, label))
+                else:
+                    x[side] = int(round(p))
+            vals.append(r[side])
+        rowmx.append(max(fixed, 1.15 * max(vals)))
+        new_rows.append(r); new_axes.append(x)
+    P["stats_rows"] = new_rows
+    P.setdefault("radar", {})["axes"] = new_axes
+    P["_auto_stats"] = True
+    P["_rowmx"] = rowmx
+    STATS_DIAG["null_or_flagged"] = nulls
+    with open(os.path.join(JOB, "payload.json"), "w") as f:
+        json.dump(P, f, ensure_ascii=False)
+    print("stats: filled rows/axes (%d flagged, %d API requests)" % (len(nulls), af.COUNT[0]), flush=True)
 
 if ONLY is None:
     fetch_cutouts(JOB, P)
@@ -216,6 +408,11 @@ if ONLY is None:
         json.dump(NAMES, f, ensure_ascii=False, indent=1)
     for k_, v_ in NAMES.items():
         print("name %s: %r -> %r (%s)" % (k_, v_["typed"], v_["display"], v_["source"]), flush=True)
+    try:
+        resolve_stats()
+    except Exception as e_:
+        STATS_DIAG["error"] = "%s: %s" % (type(e_).__name__, str(e_)[:160])
+        print("stats: failed, payload left as sent:", STATS_DIAG["error"], flush=True)
     # lib.W/H is process-global state (video6p sets the portrait canvas at import),
     # so each layout renders in its own process. Merge the partial results.
     merged = {"outputs": [], "error": None, "warnings": []}
@@ -352,6 +549,30 @@ def _patch_name_fit():
             print("name fit: patch missed in %s" % fn, flush=True)
 
 _patch_name_fit()
+
+# ---- stat display: null cell shows a dash, per-row bar scale, row 8 is no longer "minutes" -----
+def _patch_stats_display():
+    src = open("lib.py").read()
+    if "MINROW8" not in src:
+        open("lib.py", "w").write(src + "\nMINROW8=[True]\nROWMX=[100,100,100,100,100,100,100,400]\n")
+    s4 = open("video4.py").read()
+    old = "def countup(v,p):\n    if v>=300: return str(int(v*p))\n    return f'{v*p:.1f}'"
+    new = "def countup(v,p):\n    if v<0: return '-'\n    if v>=300: return str(int(v*p))\n    if v<10: return f'{v*p:.2f}'\n    return f'{v*p:.1f}'"
+    if old in s4:
+        open("video4.py", "w").write(s4.replace(old, new))
+    elif new not in s4:
+        print("stats display: countup patch missed", flush=True)
+    for fn in ("video6.py", "video6p.py"):
+        t = open(fn).read()
+        t2 = (t.replace("mx=400 if gi==7 else 100", "mx=ROWMX[gi]")
+               .replace("if gi==7: continue", "if gi==7 and MINROW8[0]: continue")
+               .replace("if gi!=7 and lt>t0+CHECK_D", "if (gi!=7 or not MINROW8[0]) and lt>t0+CHECK_D"))
+        if t2 != t:
+            open(fn, "w").write(t2)
+        elif "ROWMX[gi]" not in t:
+            print("stats display: patch missed in %s" % fn, flush=True)
+
+_patch_stats_display()
 
 import lib
 if ONLY == "9x16":
@@ -600,6 +821,9 @@ for m in [x for x in (pages, video4, video6, video6p) if x is not None]:
     if hasattr(m, "AX"):
         for lang in ("en", "ar"):
             m.AX[lang] = AXL[lang]
+if P.get("_auto_stats"):
+    lib.MINROW8[0] = False
+    lib.ROWMX[:] = P["_rowmx"]
 # TODO: per-language axis labels - the contract supplies one label set,
 # applied to both EN and AR for now (patched onto every module above).
 
