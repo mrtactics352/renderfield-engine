@@ -229,8 +229,12 @@ def _metrics_of(r):
            "key90": f("key_passes") * 90 / m, "drib90": f("dribbles") * 90 / m,
            "ti90": (f("tackles") + f("interceptions")) * 90 / m}
     out["duel"] = f("duels_won") * 100 / f("duels_total") if f("duels_total") > 0 else None
-    out["pass"] = min(100.0, f("passes_acc") * 100 / f("passes_total")) if f("passes_total") > 0 else None
+    out["pass"] = min(100.0, f("passes_acc") * 100 / f("passes_total")) if f("passes_total") > 0 and f("passes_acc") > 0 else None  # accuracy missing in the feed shows as 0
     return out
+
+def _pos(p):
+    """API-Football lists both Attacker and Forward; treat them as one bucket."""
+    return "Attacker" if p == "Forward" else p
 
 def _load_pool():
     import csv
@@ -336,11 +340,12 @@ def resolve_stats():
                 continue
             diag.update(api_name=resp[0]["player"].get("name"), team=tot["team"], minutes=tot["minutes"], position=tot["pos"])
             met = _metrics_of(tot)
-            bucket = [(p, m) for p, m in pool_metrics if p.get("pos") == tot["pos"]]
+            tot["pos"] = _pos(tot["pos"])
+            bucket = [(p, m) for p, m in pool_metrics if _pos(p.get("pos")) == tot["pos"]]
             basis = "position (%s, %d players)" % (tot["pos"], len(bucket))
             if len(bucket) < 40:
                 bucket = pool_metrics
-                basis = "league-wide (%s bucket has %d players with 450+ min, under 40)" % (tot["pos"], sum(1 for p, _ in pool_metrics if p.get("pos") == tot["pos"]))
+                basis = "league-wide (%s bucket has %d players with 450+ min, under 40)" % (tot["pos"], sum(1 for p, _ in pool_metrics if _pos(p.get("pos")) == tot["pos"]))
                 diag.setdefault("fallbacks", []).append("percentiles " + basis)
             diag["percentile_basis"] = basis
             diag["metrics"] = {k: (None if v is None else round(v, 3)) for k, v in met.items()}
